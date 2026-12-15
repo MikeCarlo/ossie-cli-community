@@ -1,13 +1,52 @@
 # ossie-cli Project
 
-Welcome to the community space for **ossie-cli**. This repository is a place
-to discuss features, report problems, and share feedback about the CLI.
+**ossie-cli** imports vendor semantic models into
+[Apache Ossie YAML](https://github.com/apache/ossie) and exports Ossie models
+to supported vendor formats. It moves model metadata, not data rows. This
+repository hosts the [documentation site](https://ossie-cli.tips/), public
+[release notes](releases/README.md), and community feedback, not the CLI source.
 
 ## Get started
 
-Visit the [official ossie-cli website](https://ossie-cli.tips) to learn about
-the project and find its installation and usage instructions. This repository
-hosts that website and community feedback, not the CLI source.
+Install from [PyPI](https://pypi.org/project/ossie-cli/) with
+[pipx](https://pipx.pypa.io/stable/installation/) and Python 3.11.4 or newer
+on Windows, macOS, or Linux. No source checkout, GitHub sign-in, or separate
+`uv` installation is required.
+
+```text
+pipx install ossie-cli
+ossie-cli --version
+```
+
+Download the [sample model](https://ossie-cli.tips/orders.ossie.yaml) as
+`orders.ossie.yaml` in your working folder. Validate it and export it to
+Snowflake Cortex Analyst YAML without a Snowflake account:
+
+```text
+ossie-cli load snowflake
+ossie-cli validate -i orders.ossie.yaml
+ossie-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
+```
+
+Look for `PASSED` and the `orders` table and `revenue` metric in
+`out/orders.yml`. Load a converter before your first validation to fetch
+the Ossie spec. To upgrade an existing PyPI install, run `pipx upgrade ossie-cli`.
+
+## Converters and agent workflows
+
+- **Import adapters:** Microsoft, dbt, Cube, Omni, and Databricks.
+  **Export adapters:** Snowflake and Databricks. Run `ossie-cli list --json`
+  to check direction support and `ossie-cli loaded` to confirm local
+  versions. Adapter compatibility can vary with the upstream revision.
+- **Microsoft:** BIM imports can use `load microsoft --no-tom`. PBIP and
+  TMDL imports need a full load and the .NET 10 SDK. Conversion handles
+  semantic models, not report visuals.
+- **Validate and review:** Run `validate --format json` and read each
+  conversion report. Schema validity does not guarantee a lossless conversion.
+  To serialize one model into separate item YAML files, use `ossie-cli extract`.
+
+See the [command reference](https://ossie-cli.tips/#commands) and
+[agent instructions](https://ossie-cli.tips/AGENTS.md) for the full workflows.
 
 ## Join the community
 
@@ -23,9 +62,6 @@ You'll need a GitHub account to participate. When reporting a problem, include
 your operating system, ossie-cli version, steps to reproduce it, and what you
 expected and observed. Remove credentials and other sensitive information
 from anything you share.
-
-Repository maintainers must enable Discussions in the repository settings
-before the Discussions link can be used.
 
 ## Maintain the site
 
