@@ -7,7 +7,7 @@ to discuss features, report problems, and share feedback about the CLI.
 
 Visit the [official ossie-cli website](https://ossie-cli.tips) to learn about
 the project and find its installation and usage instructions. This repository
-is for community feedback rather than the CLI itself.
+hosts that website and community feedback, not the CLI source.
 
 ## Join the community
 
@@ -26,3 +26,14 @@ from anything you share.
 
 Repository maintainers must enable Discussions in the repository settings
 before the Discussions link can be used.
+
+## Maintain the site
+
+Edit the [guide](docs/site/index.html), the [agent instructions](AGENTS.md),
+or the [agent skills](.github/skills/). Open the HTML file locally to preview
+the guide; the [Pages workflow](.github/workflows/pages.yml) stages the
+linked downloads alongside it.
+
+GitHub Pages uses **GitHub Actions** as its source. Site changes on `main`
+deploy automatically, or you can run **Publish documentation** from the
+Actions tab. The Pages custom domain is `ossie-cli.tips`.

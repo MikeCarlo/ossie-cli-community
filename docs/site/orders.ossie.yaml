@@ -1,0 +1,20 @@
+version: 0.3.0.dev0
+name: orders
+description: A small shop's orders, grouped by region.
+datasets:
+  - name: orders
+    source: SHOP.RETAIL.ORDERS
+    fields:
+      - name: region
+        datatype: String
+        expression:
+          sql: region
+      - name: amount
+        datatype: Decimal
+        expression:
+          sql: amount
+metrics:
+  - name: revenue
+    description: Total value of orders.
+    expression:
+      sql: SUM(orders.amount)
