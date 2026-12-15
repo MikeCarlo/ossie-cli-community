@@ -1,4 +1,4 @@
-# ossie-cli community
+# ossie-cli Project
 
 Welcome to the community space for **ossie-cli**. This repository is a place
 to discuss features, report problems, and share feedback about the CLI.
