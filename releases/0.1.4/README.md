@@ -1,8 +1,8 @@
 # ossie-cli 0.1.4
 
-**Status: Unreleased.** This is the first entry in the public community
-release history. Check [PyPI](https://pypi.org/project/ossie-cli/) for the
-latest installable version.
+Released **2026-12-15**. This is the first entry in the public community
+release history. Install [ossie-cli 0.1.4 from PyPI](https://pypi.org/project/ossie-cli/0.1.4/)
+or view the [GitHub release](https://github.com/MikeCarlo/ossie-cli/releases/tag/v0.1.4).
 
 ## CLI improvements
 
@@ -21,3 +21,10 @@ latest installable version.
 - The [public guide](https://ossie-cli.tips/) and agent skills now live in
   the community repository. The import guidance covers safe preview,
   overwrite protection, validation, and reviewing conversion reports.
+
+## Release process
+
+The release was published from the matching `v0.1.4` tag after the build and
+cross-platform smoke tests passed. Commits to `main` run package tests and
+build artifacts only; pushing a `v<version>` tag matching
+`cli/pyproject.toml` triggers the release and PyPI publication.

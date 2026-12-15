@@ -5,12 +5,13 @@ The public release notes start at `0.1.4`. For published packages, see the
 
 | Version | Status |
 | --- | --- |
-| [0.1.4](0.1.4/README.md) | Unreleased |
+| [0.1.4](0.1.4/README.md) | Released 2026-12-15 · [PyPI](https://pypi.org/project/ossie-cli/0.1.4/) |
 
 ## Maintaining this history
 
 Add a `<version>/README.md` for each release and list it above, newest first.
-Summarize user-facing changes and compatibility notes. After verifying the
-package is available on PyPI, replace the unreleased status with the release
-date and link to that version on PyPI. Write these notes for the public;
-do not copy private commit logs, pull requests, or internal links.
+Summarize user-facing changes and compatibility notes. Keep draft notes marked
+unreleased until the release workflow succeeds and the package is verifiably
+available on PyPI; then add the release date and links to the PyPI version and
+GitHub release. Write these notes for the public; do not copy private commit
+logs, pull requests, or internal links.
