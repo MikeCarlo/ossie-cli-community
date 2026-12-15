@@ -14,4 +14,6 @@ Summarize user-facing changes and compatibility notes. Keep draft notes marked
 unreleased until the release workflow succeeds and the package is verifiably
 available on PyPI; then add the release date and links to the PyPI version and
 GitHub release. Write these notes for the public; do not copy private commit
-logs, pull requests, or internal links.
+logs, pull requests, or internal links. The guide links to these GitHub-rendered
+notes, so updating this index immediately updates the linked release history;
+the static Pages guide needs a redeploy only when its own files change.
