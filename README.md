@@ -50,6 +50,9 @@ See the [command reference](https://ossie-cli.tips/#commands) and
 
 ## Join the community
 
+We want your feedback. It decides what gets fixed and built next, and we
+review it every week.
+
 - **Ask questions and discuss ideas:** Visit
   [GitHub Discussions](https://github.com/MikeCarlo/ossie-cli-community/discussions)
   to share your experience or talk through a feature idea.
