@@ -1,11 +1,11 @@
-# ossie-cli release notes
+# Semantic Interchange CLI (semi-cli) release notes
 
 The public release notes start at `0.1.4`. For published packages, see the
-[PyPI release history](https://pypi.org/project/ossie-cli/#history).
+[PyPI release history](https://pypi.org/project/semi-cli/#history).
 
 | Version | Status |
 | --- | --- |
-| [0.1.4](0.1.4/README.md) | Released 2026-12-15 · [PyPI](https://pypi.org/project/ossie-cli/0.1.4/) |
+| [0.1.4](0.1.4/README.md) | Released 2026-12-15 · [PyPI](https://pypi.org/project/semi-cli/) |
 
 ## Maintaining this history
 

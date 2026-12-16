@@ -1,26 +1,26 @@
 ---
-name: ossie-convert
-description: Discover, load and run ossie-cli converters to import vendor semantic models into Apache Ossie YAML or export an Ossie model to a supported vendor format.
+name: semi-convert
+description: Discover, load and run Semantic Interchange CLI (semi-cli) converters to import vendor semantic models into Apache Ossie™ (incubating) YAML or export an Ossie model to a supported vendor format.
 ---
 
 # Convert a semantic model
 
-Use `ossie-cli` in the workspace. If it is missing, install it from
-[PyPI](https://pypi.org/project/ossie-cli/) with `pipx install ossie-cli`.
+Use `semi-cli` in the workspace. If it is missing, install it from
+[PyPI](https://pypi.org/project/semi-cli/) with `pipx install semi-cli`.
 To test unreleased code from the repository root, use
-`uv run --project cli ossie-cli` instead.
+`uv run --project cli semi-cli` instead.
 
 1. Establish the source format, direction and destination. Check
-   `ossie-cli --version`, `ossie-cli loaded` and `ossie-cli list --json`. Check `supported` for
+   `semi-cli --version`, `semi-cli loaded` and `semi-cli list --json`. Check `supported` for
    `yes` (import), `export` or `yes + export`. Do not infer support just
    because a folder exists upstream.
-2. If needed, use `ossie-cli load NAME` for a trusted upstream converter.
-   `--ref REF` chooses a revision. Run `ossie-cli loaded` again to confirm the
+2. If needed, use `semi-cli load NAME` for a trusted upstream converter.
+   `--ref REF` chooses a revision. Run `semi-cli loaded` again to confirm the
    version and select its **loaded** ID with `NAME@ID`. On Windows, if loading
    fails on long paths, retry with a short, writable `--converters-dir`
    (for example `C:\ossie`) and reuse it for subsequent commands that accept it.
    Loading can update the shared validator. A local registration, e.g.
-   `ossie-cli load snowflake_table --local cli/converters/snowflake_table`,
+   `semi-cli load snowflake_table --local cli/converters/snowflake_table`,
    installs in place without fetching the spec. Select `snowflake_table@local`.
 3. Match inputs: `dbt` takes `semantic_manifest.json`, `cube` a model path,
    `omni` a model folder, `snowflake_table` one schema folder of DESCRIBE JSON.
@@ -32,15 +32,15 @@ To test unreleased code from the repository root, use
    pass documented converter options after `--`. Never drop or force-reinstall
    a converter, or replace existing work, without permission.
 
-## Vendor to Ossie
+## Vendor to Apache Ossie
 
 Preview first. Check for `would fail` and unexpected matches even on exit 0.
 For example, with `dbt` loaded:
 
 ```text
-ossie-cli to-ossie dbt -i shop/target/semantic_manifest.json -o out --dry-run
-ossie-cli to-ossie dbt -i shop/target/semantic_manifest.json -o out --no-overwrite
-ossie-cli validate -i out/shop.ossie.yaml --format json
+semi-cli to-ossie dbt -i shop/target/semantic_manifest.json -o out --dry-run
+semi-cli to-ossie dbt -i shop/target/semantic_manifest.json -o out --no-overwrite
+semi-cli validate -i out/shop.ossie.yaml --format json
 ```
 
 Inspect the per-model status, actual output paths and `*.report.txt`.
@@ -57,14 +57,14 @@ Schema validity (or a successful extract/compile comparison) does not mean
 lossless vendor conversion. Read each conversion report and report the
 output paths, conversion warnings, and any skipped checks.
 
-## Ossie to vendor
+## Apache Ossie to vendor
 
 Validate one **compiled** input first. Stop on any validation failure.
 Export to a new **file**, not a directory. Example with `snowflake` loaded:
 
 ```text
-ossie-cli validate -i docs/site/orders.ossie.yaml --format json
-ossie-cli from-ossie snowflake -i docs/site/orders.ossie.yaml -o out/orders.yml
+semi-cli validate -i docs/site/orders.ossie.yaml --format json
+semi-cli from-ossie snowflake -i docs/site/orders.ossie.yaml -o out/orders.yml
 ```
 
 Check the exit code, stderr and resulting vendor file. If the converter rejects
