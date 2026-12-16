@@ -228,7 +228,18 @@
     .involve { margin-top: 28px; }
     .involve p { margin: 0; }
     .involve p + p { margin-top: 8px; }
-    .demo .note { margin-top: 24px; }
+    .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+    .steps > li { counter-increment: step; position: relative; padding-left: 48px; }
+    .steps > li + li { margin-top: 28px; }
+    .steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--cp-accent); color: var(--cp-accent-fg); font: bold .95rem var(--mono);
+    }
+    .steps h3 { margin: 3px 0 8px; }
+    .steps p { font-size: .96rem; }
+    .steps .snippet { margin-block: 12px 0; }
+    .steps .plain-link { margin-top: 12px; }
+    .steps .result { margin-top: 12px; }
     .agent-intro { display: grid; grid-template-columns: 1fr 1.1fr; align-items: start; gap: 7%; }
     .agent-intro .actions { gap: 20px; margin-top: 20px; }
     .agent-intro .plain-link { margin: 0; }
@@ -439,8 +450,7 @@
           <div class="label row"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>Quickstart</div>
           <h2 id="start-title">Your first conversion</h2>
           <p>Install <a href="https://pypi.org/project/ossie-cli/">ossie-cli from PyPI</a> and take a shop's orders and revenue metric from Ossie to Snowflake Cortex Analyst YAML. No clone, GitHub sign-in, or Snowflake account needed.</p>
-          <p>You'll need <a href="https://pipx.pypa.io/stable/installation/">pipx</a> and Python 3.11.4 or newer. The CLI installs uv automatically. Save the sample below in your working folder as <code>orders.ossie.yaml</code>, then run the commands in order, stopping if any fail.</p>
-          <a class="plain-link" href="orders.ossie.yaml" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download orders.ossie.yaml</a>
+          <p>Follow the four steps in order and stop if any fail. Step 2 matters: <strong>download the sample model first</strong>, or <code>validate</code> has nothing to check.</p>
           <aside class="note involve" aria-label="Get involved">
             <p>Questions or ideas? <a href="https://github.com/MikeCarlo/ossie-cli-community/discussions">Join the Discussions</a>.</p>
             <p>Found a bug? <a href="https://github.com/MikeCarlo/ossie-cli-community/issues">Open an issue</a>.</p>
@@ -448,27 +458,38 @@
           </aside>
         </div>
         <div class="demo">
-          <div class="snippet">
-            <div class="bar row between"><span class="row"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>Terminal</span></div>
-            <pre><code>pipx install ossie-cli
-ossie-cli --version
-
-ossie-cli load snowflake
-ossie-cli validate -i orders.ossie.yaml
-ossie-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml</code></pre>
-          </div>
-          <p class="result row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span>Look for <strong>PASSED</strong>, then open <code>out/orders.yml</code>. You should see the <code>orders</code> table and <code>revenue</code> metric.</span></p>
+          <ol class="steps">
+            <li id="step-install">
+              <h3>Install the CLI</h3>
+              <p>You'll need <a href="https://pipx.pypa.io/stable/installation/">pipx</a> and Python 3.11.4 or newer. The CLI installs uv automatically.</p>
+              <div class="snippet"><pre><code>pipx install ossie-cli
+ossie-cli --version</code></pre></div>
+            </li>
+            <li id="step-sample">
+              <h3>Download the sample model</h3>
+              <p>Save <code>orders.ossie.yaml</code> in your working folder. <strong>Validate won't work without this file.</strong> Without it you'll see <code>error: orders.ossie.yaml does not exist</code>.</p>
+              <a class="plain-link" href="orders.ossie.yaml" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download orders.ossie.yaml</a>
+              <p>Or download it from the terminal:</p>
+              <div class="snippet"><pre><code>curl -LO https://ossie-cli.tips/orders.ossie.yaml</code></pre></div>
+            </li>
+            <li id="step-validate">
+              <h3>Load a converter, then validate</h3>
+              <p>Run these in the folder that holds <code>orders.ossie.yaml</code>. Loading also fetches the Ossie spec that validate needs.</p>
+              <div class="snippet"><pre><code>ossie-cli load snowflake
+ossie-cli validate -i orders.ossie.yaml</code></pre></div>
+              <p class="result row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span>Expected output: <code>PASSED: orders.ossie.yaml (0 error(s), 0 warning(s))</code></span></p>
+            </li>
+            <li id="step-export">
+              <h3>Export to Snowflake (optional)</h3>
+              <p>Convert the model to Snowflake Cortex Analyst YAML.</p>
+              <div class="snippet"><pre><code>ossie-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml</code></pre></div>
+              <p class="result row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span>Open <code>out/orders.yml</code>. You should see the <code>orders</code> table and <code>revenue</code> metric.</span></p>
+            </li>
+          </ol>
           <details>
             <summary>Where do converters go?</summary>
             <p>The release does not bundle converters or the spec. <code>ossie-cli load</code> puts converters in <code>cli/converters</code> below the current folder, and later commands find them from there or any subfolder. To choose another folder, add <code>ossie-cli.toml</code> with <code>converters_dir = "converters"</code>. Load a converter before your first <code>validate</code>, as loading fetches the spec. If <code>ossie-cli</code> isn't found after installing with pipx, run <code>pipx ensurepath</code> and reopen the terminal.</p>
           </details>
-          <div class="note">
-            <p><strong>For developers:</strong> to run and build the CLI locally, clone the repository and install from source. You need access to the repository.</p>
-            <div class="snippet"><pre><code>git clone https://github.com/MikeCarlo/ossie-cli.git
-cd ossie-cli
-uv tool install ./cli</code></pre></div>
-            <p>In the CLI source checkout, the sample is at <code>docs/examples/orders.ossie.yaml</code>. To run without installing, use <code>uv run --project cli ossie-cli</code> from the repository root.</p>
-          </div>
         </div>
       </div>
     </section>

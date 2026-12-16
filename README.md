@@ -13,24 +13,42 @@ Install from [PyPI](https://pypi.org/project/ossie-cli/) with
 on Windows, macOS, or Linux. No source checkout, GitHub sign-in, or separate
 `uv` installation is required.
 
-```text
-pipx install ossie-cli
-ossie-cli --version
-```
+Follow these steps in order:
 
-Download the [sample model](https://ossie-cli.tips/orders.ossie.yaml) as
-`orders.ossie.yaml` in your working folder. Validate it and export it to
-Snowflake Cortex Analyst YAML without a Snowflake account:
+1. **Install the CLI.**
 
-```text
-ossie-cli load snowflake
-ossie-cli validate -i orders.ossie.yaml
-ossie-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
-```
+   ```text
+   pipx install ossie-cli
+   ossie-cli --version
+   ```
 
-Look for `PASSED` and the `orders` table and `revenue` metric in
-`out/orders.yml`. Load a converter before your first validation to fetch
-the Ossie spec. To upgrade an existing PyPI install, run `pipx upgrade ossie-cli`.
+2. **Download the sample model.** Save
+   [`orders.ossie.yaml`](https://ossie-cli.tips/orders.ossie.yaml) in your
+   working folder. Validate won't work without this file.
+
+   ```text
+   curl -LO https://ossie-cli.tips/orders.ossie.yaml
+   ```
+
+3. **Load a converter, then validate.** Loading also fetches the Ossie spec.
+
+   ```text
+   ossie-cli load snowflake
+   ossie-cli validate -i orders.ossie.yaml
+   ```
+
+   You should see `PASSED: orders.ossie.yaml (0 error(s), 0 warning(s))`.
+
+4. **Export to Snowflake Cortex Analyst YAML (optional).** No Snowflake account
+   needed.
+
+   ```text
+   ossie-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
+   ```
+
+   Open `out/orders.yml` and look for the `orders` table and `revenue` metric.
+
+To upgrade an existing PyPI install, run `pipx upgrade ossie-cli`.
 
 ## Converters and agent workflows
 

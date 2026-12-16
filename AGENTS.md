@@ -21,10 +21,7 @@ Pin the package version in reproducible jobs, for example
 `pipx install ossie-cli==0.1.3`.
 
 Converters then load into `cli/converters` under the current folder unless
-`ossie-cli.toml` sets `converters_dir`. Developers who run and build the CLI
-locally use a clone instead: `git clone https://github.com/MikeCarlo/ossie-cli.git`,
-`cd ossie-cli`, `uv tool install ./cli` (or prefix commands with
-`uv run --project cli` from the repository root).
+`ossie-cli.toml` sets `converters_dir`.
 
 ```text
 ossie-cli loaded
