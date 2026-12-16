@@ -173,6 +173,8 @@
     h3 { font-size: 1.3rem; }
     .chapter p, details li { color: var(--cp-secondary); }
     .chapter p + p, .chapter .plain-link, .chapter details + p { margin-top: 16px; }
+    #troubleshooting h3 { margin-bottom: 12px; }
+    #troubleshooting h3:not(:first-child) { margin-top: 28px; }
     p strong, li strong { color: var(--cp-text); }
     code, pre, kbd { font-family: var(--mono); }
     :not(pre) > code {
@@ -466,6 +468,7 @@
               <p>You'll need <a href="https://pipx.pypa.io/stable/installation/">pipx</a> and Python 3.11.4 or newer. The CLI installs uv automatically.</p>
               <div class="snippet"><pre><code>pipx install semi-cli
 semi-cli --version</code></pre></div>
+              <p>On Windows, if <code>pipx</code> or <code>py</code> isn't recognized, see <a href="#troubleshooting">installation troubleshooting</a>.</p>
             </li>
             <li id="step-sample">
               <h3>Download the sample model</h3>
@@ -492,6 +495,35 @@ semi-cli validate -i orders.ossie.yaml</code></pre></div>
             <summary>Where do converters go?</summary>
             <p>The release does not bundle converters or the spec. <code>semi-cli load</code> puts converters in <code>cli/converters</code> below the current folder, and later commands find them from there or any subfolder. To choose another folder, add <code>semi-cli.toml</code> with <code>converters_dir = "converters"</code>. Load a converter before your first <code>validate</code>, as loading fetches the spec. If <code>semi-cli</code> isn't found after installing with pipx, run <code>pipx ensurepath</code> and reopen the terminal.</p>
           </details>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="troubleshooting" aria-labelledby="troubleshooting-title">
+      <div class="wrap split">
+        <div>
+          <div class="label row"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>Help</div>
+          <h2 id="troubleshooting-title">Installation troubleshooting</h2>
+          <p>These steps are for Windows Command Prompt and PowerShell. Stop if a command fails; check the error before continuing.</p>
+        </div>
+        <div>
+          <h3>Python or pipx isn't recognized</h3>
+          <p>Microsoft Store Python may provide <code>python</code> without the <code>py</code> launcher. Check the version and, if pipx is missing, install it with Python:</p>
+          <div class="snippet"><pre><code>python --version
+python -m pip install --user pipx
+python -m pipx ensurepath</code></pre></div>
+          <p>Python must be 3.11.4 or newer. If <code>python</code> isn't recognized, check its Windows app execution alias or install Python from <a href="https://www.python.org/downloads/">python.org</a>. Close and reopen the terminal after <code>ensurepath</code> (restart VS Code too if using its terminal), then run <code>pipx install semi-cli</code>. If <code>semi-cli</code> isn't recognized afterward, run <code>python -m pipx ensurepath</code> and reopen the terminal again.</p>
+          <h3>Microsoft Store Python: pipx installation fails</h3>
+          <p>If pipx reports a missing project directory, missing virtual environment, or <code>failed to locate pyvenv.cfg</code>, Windows Store path redirection may be involved. Try a pipx home outside <code>AppData\Local</code> and the pip backend. This selects a separate pipx environment directory; existing pipx apps stay in their original location.</p>
+          <p><strong>Command Prompt:</strong></p>
+          <div class="snippet"><pre><code>set "PIPX_HOME=%USERPROFILE%\.local\pipx"
+python -m pipx install semi-cli --backend pip
+semi-cli --version</code></pre></div>
+          <p><strong>PowerShell:</strong></p>
+          <div class="snippet"><pre><code>$env:PIPX_HOME = Join-Path $env:USERPROFILE ".local\pipx"
+python -m pipx install semi-cli --backend pip
+semi-cli --version</code></pre></div>
+          <p>If the install succeeds but <code>semi-cli</code> isn't recognized, run <code>python -m pipx ensurepath</code> and reopen the terminal. The <code>PIPX_HOME</code> setting above lasts only for the current terminal. To use the same pipx home for future installs, upgrades and uninstalls, set your user-level <code>PIPX_HOME</code> in Windows Environment Variables to the full path of your profile's <code>.local\pipx</code> folder, for example <code>C:\Users\YourName\.local\pipx</code>, then reopen the terminal. This replaces any existing user-level <code>PIPX_HOME</code>; check it first if you already use pipx.</p>
+          <p>If installation still fails, inspect the log path printed by pipx. Microsoft Store Python may redirect a log under <code>AppData\Local</code> into its package's <code>LocalCache\Local</code> folder. Include the error and your Python and pipx versions when asking for help, but remove credentials and private URLs first.</p>
         </div>
       </div>
     </section>

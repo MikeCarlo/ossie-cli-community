@@ -15,6 +15,9 @@ Install from [PyPI](https://pypi.org/project/semi-cli/) with
 on Windows, macOS, or Linux. No source checkout, GitHub sign-in, or separate
 `uv` installation is required.
 
+For missing `pipx` or Microsoft Store Python installation errors, see
+[installation troubleshooting](https://semi-cli.tips/#troubleshooting).
+
 Follow these steps in order:
 
 1. **Install the CLI.**
