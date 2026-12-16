@@ -469,6 +469,11 @@
               <div class="snippet"><pre><code>pipx install semi-cli
 semi-cli --version</code></pre></div>
               <p>On Windows, if <code>pipx</code> or <code>py</code> isn't recognized, see <a href="#troubleshooting">installation troubleshooting</a>.</p>
+              <h4>Update an existing installation</h4>
+              <p>For a CLI installed from PyPI with pipx, upgrade to the latest published version and check the version:</p>
+              <div class="snippet"><pre><code>pipx upgrade semi-cli
+semi-cli --version</code></pre></div>
+              <p>Updating the CLI does not update loaded converters. Run <code>semi-cli loaded --check-updates</code> to check for converter updates separately.</p>
             </li>
             <li id="step-sample">
               <h3>Download the sample model</h3>
@@ -573,6 +578,7 @@ semi-cli --version</code></pre></div>
 semi-cli --version
 semi-cli validate -h</code></pre></div>
           <p class="result">Use <code>-h</code> or <code>--help</code> on any command. <code>-v</code> is short for <code>--version</code>.</p>
+          <p>Use <code>semi-cli microsoft --help</code> (or <code>-h</code>) to see a loaded converter's import or export options. Specify <code>name@version</code> to select a loaded version, or add <code>--converters-dir PATH</code> to select its workspace. Converter-specific options go after <code>--</code> on <code>to-ossie</code> or <code>from-ossie</code>.</p>
         </div>
         <div class="commands">
           <details id="list" open>
@@ -628,6 +634,7 @@ semi-cli run dbt -i shop/target/semantic_manifest.json -o out --no-overwrite</co
               <li><code>--strict</code> fails lossy Microsoft imports. Everything after <code>--</code> goes to the converter.</li>
               <li><strong><code>--extract</code> replaces previous extractions</strong>, including hand edits. <code>--no-validate</code> skips the default spec check.</li>
             </ul>
+            <p><code>--extract</code> keeps the extracted folder and report instead of the full YAML beside the folder. Its root YAML is still needed for <code>compile</code>. With <code>--extract --no-overwrite</code>, an existing extracted folder is skipped. Validation findings point to extracted item files when available; the check can be skipped or unavailable.</p>
           </details>
           <details id="from-ossie">
             <summary><b>from-ossie</b><span>Export to a vendor file &middot; alias: export</span></summary>
@@ -646,7 +653,9 @@ semi-cli export snowflake -i orders.ossie.yaml -o out/another.yml</code></pre></
             <summary><b>compile</b><span>Rebuild a single Ossie document</span></summary>
             <div class="snippet"><pre><code>semi-cli compile work/orders -o out/orders.ossie.yaml
 semi-cli validate -i out/orders.ossie.yaml</code></pre></div>
-            <p>Pass the extracted folder <strong>positionally</strong>. The default target is the root filename beside the folder. Unlisted section files are added and reported. Use <code>--force</code> only to replace an existing file.</p>
+            <p>Pass the extracted folder positionally or with <code>-i</code> / <code>--input</code>. The default target is the root filename beside the folder. Unlisted section files are added and reported. Use <code>--force</code> only to replace an existing file.</p>
+            <p>Using the input option:</p>
+            <div class="snippet"><pre><code>semi-cli compile -i work/orders -o out/orders.ossie.yaml</code></pre></div>
             <p>The CLI writes before it checks the model. Diagnostics point to the source item files. <code>--no-validate</code> skips the check. For both compile and import, a missing spec or uv can leave an unchecked file with a warning.</p>
           </details>
           <details id="validate">
