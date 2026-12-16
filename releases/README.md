@@ -1,11 +1,13 @@
-# ossie-cli release notes
+# semi-cli release notes
 
-The public release notes start at `0.1.4`. For published packages, see the
-[PyPI release history](https://pypi.org/project/ossie-cli/#history).
+The public release notes start at `0.1.4` (originally published under the
+previous package name `ossie-cli`, renamed to `semi-cli` starting in `0.1.5`).
+For published packages, see the
+[PyPI release history](https://pypi.org/project/semi-cli/#history).
 
 | Version | Status |
 | --- | --- |
-| [0.1.4](0.1.4/README.md) | Released 2026-12-15 · [PyPI](https://pypi.org/project/ossie-cli/0.1.4/) |
+| [0.1.4](0.1.4/README.md) | Released 2026-12-15 (as `ossie-cli`) |
 
 ## Maintaining this history
 

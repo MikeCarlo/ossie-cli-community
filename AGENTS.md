@@ -1,39 +1,42 @@
-# Agents start here: ossie-cli
+# Agents start here: semi-cli
 
-Use this local CLI to move **semantic metadata**, not rows of data. It runs
-selected [Apache Ossie converters](https://github.com/apache/ossie-converters)
-and uses the [Apache Ossie spec](https://github.com/apache/ossie) to check
-the YAML they exchange. This repository supplies the runner, adapters, file
-editing tools and reports. It is not the upstream converter project.
+Use this independent local CLI (**Semantic Interchange CLI**, `semi-cli`) to
+move **semantic metadata**, not rows of data. It runs selected
+[Apache Ossie (incubating) converters](https://github.com/apache/ossie-converters)
+and uses the [Apache Ossie (incubating)](https://ossie.apache.org/) spec to
+check the YAML they exchange. This repository supplies documentation, agent
+skills, and community feedback for `semi-cli`. It is not affiliated with or
+endorsed by the [Apache Software Foundation](https://www.apache.org/) or the
+upstream Apache Ossie project.
 
 ## Install and choose a workspace
 
-Use Python 3.11.4+. Check `ossie-cli --version` first. If the command is
-missing, install [ossie-cli from PyPI](https://pypi.org/project/ossie-cli/)
+Use Python 3.11.4+. Check `semi-cli --version` first. If the command is
+missing, install [semi-cli from PyPI](https://pypi.org/project/semi-cli/)
 with `pipx`. No clone, GitHub sign-in, or separate `uv` install is needed.
 
 ```text
-pipx install ossie-cli
-ossie-cli --version
+pipx install semi-cli
+semi-cli --version
 ```
 
 Pin the package version in reproducible jobs, for example
-`pipx install ossie-cli==0.1.3`.
+`pipx install semi-cli==0.1.5`.
 
 Converters then load into `cli/converters` under the current folder unless
-`ossie-cli.toml` sets `converters_dir`.
+`semi-cli.toml` sets `converters_dir`.
 
 ```text
-ossie-cli loaded
-ossie-cli list --json
+semi-cli loaded
+semi-cli list --json
 ```
 
 `loaded` reads local versions. `list` consults GitHub or its one-hour cache;
 use `supported` to choose `yes` (import), `export`, or `yes + export`.
 An adapter is not a guarantee that a newer upstream command still matches.
-Run `ossie-cli COMMAND --help` for exact arguments.
+Run `semi-cli COMMAND --help` for exact arguments.
 
-Work from the nearest parent with `ossie-cli.toml` or `cli/converters`.
+Work from the nearest parent with `semi-cli.toml` or `cli/converters`.
 Elsewhere put `--converters-dir PATH` **after** each command except `extract`.
 Use explicit input and output paths. Quote paths containing spaces.
 
@@ -41,12 +44,12 @@ Use explicit input and output paths. Quote paths containing spaces.
 
 | User needs | Skill | What to run |
 | --- | --- | --- |
-| Import a vendor model or export Ossie | [ossie-convert](.github/skills/ossie-convert/SKILL.md) | `load`, `to-ossie` (`run`), `from-ossie` (`export`) |
-| Serialize an Ossie YAML model into separate files, or edit individual items | [ossie-edit](.github/skills/ossie-edit/SKILL.md) | `extract` to serialize; `validate` and `compile` to verify |
-| Check YAML or diagnose errors | [ossie-validate](.github/skills/ossie-validate/SKILL.md) | `validate -i PATH --format json` |
+| Import a vendor model or export Apache Ossie YAML | [semi-convert](.github/skills/semi-convert/SKILL.md) | `load`, `to-ossie` (`run`), `from-ossie` (`export`) |
+| Serialize an Apache Ossie YAML model into separate files, or edit individual items | [semi-edit](.github/skills/semi-edit/SKILL.md) | `extract` to serialize; `validate` and `compile` to verify |
+| Check YAML or diagnose errors | [semi-validate](.github/skills/semi-validate/SKILL.md) | `validate -i PATH --format json` |
 
 In an Ossie workflow, **"serialize the files"** or a request for **"serialized
-files"** means run `ossie-cli extract -i MODEL.ossie.yaml -o NEW_FOLDER`. This
+files"** means run `semi-cli extract -i MODEL.ossie.yaml -o NEW_FOLDER`. This
 keeps the original and writes a root YAML file plus separate YAML files for
 items such as datasets, metrics, and relationships. `compile` does the reverse.
 
@@ -56,14 +59,14 @@ For imports choose `microsoft` (BIM, PBIP or TMDL folder), `dbt`
 adapter for Cortex Analyst YAML. The `databricks` adapter expects a version
 with Metric View `import` and `export` verbs. Check compatibility before use.
 
-Load only a missing, trusted converter with `ossie-cli load NAME`. This uses
+Load only a missing, trusted converter with `semi-cli load NAME`. This uses
 the network, installs dependencies and can change the workspace's shared
 spec revision. `--local PATH` registers a Python project in place and does
 not fetch the spec. Select a loaded version with `NAME@VERSION`; the newest
 upstream commit wins by default, not the most recent install.
-After loading, run `ossie-cli loaded` again to confirm the version. On Windows,
+After loading, run `semi-cli loaded` again to confirm the version. On Windows,
 if `load` reports a path-length error, retry with a short directory you can
-write to, such as `ossie-cli load NAME --converters-dir C:\ossie`. Use that
+write to, such as `semi-cli load NAME --converters-dir C:\ossie`. Use that
 directory for subsequent converter and validation commands. Microsoft PBIP
 and TMDL conversion requires the .NET 10 SDK for a full load. The Microsoft
 converter handles semantic models, **not report visuals**.
@@ -75,9 +78,9 @@ Use `orders.ossie.yaml` from the documentation site's Quickstart, or
 `docs/site/orders.ossie.yaml` in a clone. Use the actual path to the model.
 
 ```text
-ossie-cli load snowflake
-ossie-cli validate -i orders.ossie.yaml --format json
-ossie-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
+semi-cli load snowflake
+semi-cli validate -i orders.ossie.yaml --format json
+semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
 ```
 
 ## Guardrails and handoff

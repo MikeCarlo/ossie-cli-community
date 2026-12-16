@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OSSIE-CLI | Semantic models. One CLI.</title>
-  <meta name="description" content="Use Apache Ossie converters from one command line. Try a sample model, explore every OSSIE-CLI command, or get the agent brief and skills.">
-  <link rel="canonical" href="https://ossie-cli.tips/">
+  <title>SEMI-CLI | Semantic models. One CLI.</title>
+  <meta name="description" content="Semantic Interchange CLI — an independent command line runner for Apache Ossie (incubating) converters. Try a sample model, explore every semi-cli command, or get the agent brief and skills.">
+  <link rel="canonical" href="https://semi-cli.tips/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="OSSIE-CLI">
-  <meta property="og:url" content="https://ossie-cli.tips/">
-  <meta property="og:title" content="OSSIE-CLI | Semantic models. One CLI.">
-  <meta property="og:description" content="Use Apache Ossie converters from one command line. Try a sample model, explore every OSSIE-CLI command, or get the agent brief and skills.">
-  <meta property="og:image" content="https://ossie-cli.tips/og-image.png">
+  <meta property="og:site_name" content="SEMI-CLI">
+  <meta property="og:url" content="https://semi-cli.tips/">
+  <meta property="og:title" content="SEMI-CLI | Semantic models. One CLI.">
+  <meta property="og:description" content="Semantic Interchange CLI — an independent command line runner for Apache Ossie (incubating) converters. Try a sample model, explore every semi-cli command, or get the agent brief and skills.">
+  <meta property="og:image" content="https://semi-cli.tips/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ossie-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
+  <meta property="og:image:alt" content="semi-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="OSSIE-CLI | Semantic models. One CLI.">
-  <meta name="twitter:description" content="Use Apache Ossie converters from one command line. Try a sample model, explore every OSSIE-CLI command, or get the agent brief and skills.">
-  <meta name="twitter:image" content="https://ossie-cli.tips/og-image.png">
-  <meta name="twitter:image:alt" content="ossie-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
+  <meta name="twitter:title" content="SEMI-CLI | Semantic models. One CLI.">
+  <meta name="twitter:description" content="Semantic Interchange CLI — an independent command line runner for Apache Ossie (incubating) converters. Try a sample model, explore every semi-cli command, or get the agent brief and skills.">
+  <meta name="twitter:image" content="https://semi-cli.tips/og-image.png">
+  <meta name="twitter:image:alt" content="semi-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
   <link rel="alternate" type="text/markdown" title="Agent instructions" href="AGENTS.md">
   <script>
     (() => {
@@ -259,6 +259,8 @@
     footer { padding: 24px 0; background: var(--cp-bg); border-top: 1px solid var(--cp-border); }
     footer .row { flex-wrap: wrap; gap: 24px; }
     footer .brand { font-size: 1.1rem; }
+    footer p { margin-top: 12px; font-size: .88rem; color: var(--cp-secondary); }
+    footer p a { font-size: inherit; text-decoration: underline; }
     @media (max-width: 1236px) {
       .nav-external { display: none; }
     }
@@ -338,26 +340,26 @@
   </a>
   <header>
     <nav class="wrap row between" aria-label="Documentation">
-      <a class="brand row" href="#top"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>ossie-cli</a>
+      <a class="brand row" href="#top"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>semi-cli</a>
       <div class="nav-links row">
         <a href="#quickstart">Quickstart</a>
         <a href="#converters">Converters</a>
         <a href="#commands">Commands</a>
         <a href="#agents">Agent skills</a>
         <a href="#feedback">Feedback</a>
-        <a class="nav-external" href="https://github.com/MikeCarlo/ossie-cli-community/discussions">Discussions</a>
-        <a class="nav-external" href="https://github.com/MikeCarlo/ossie-cli-community/issues">Issues</a>
+        <a class="nav-external" href="https://github.com/MikeCarlo/semi-cli-community/discussions">Discussions</a>
+        <a class="nav-external" href="https://github.com/MikeCarlo/semi-cli-community/issues">Issues</a>
       </div>
       <div class="row">
         <button class="theme" type="button" aria-label="Switch color theme" hidden>
           <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
           <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
         </button>
-        <a class="plain-link" href="https://pypi.org/project/ossie-cli/">PyPI<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <a class="plain-link" href="https://pypi.org/project/semi-cli/">PyPI<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
       </div>
     </nav>
     <div class="community-bar">
-      <p class="wrap"><strong>Get involved.</strong> Questions or ideas? <a href="https://github.com/MikeCarlo/ossie-cli-community/discussions">Join the Discussions</a>. Found a bug? <a href="https://github.com/MikeCarlo/ossie-cli-community/issues">Open an issue</a>.</p>
+      <p class="wrap"><strong>Get involved.</strong> Questions or ideas? <a href="https://github.com/MikeCarlo/semi-cli-community/discussions">Join the Discussions</a>. Found a bug? <a href="https://github.com/MikeCarlo/semi-cli-community/issues">Open an issue</a>.</p>
     </div>
   </header>
   <main>
@@ -366,7 +368,7 @@
         <h1>Semantic models.<br><span>One CLI.<svg class="underline" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true">
           <path fill="var(--cp-accent)" d="M3 11C72-2 244-3 298 8Q301 13 294 12C192 5 96 7 8 16Q0 17 3 11Z"/>
         </svg></span></h1>
-        <p class="intro">OSSIE-CLI runs Apache Ossie converters on your machine. Turn vendor models into shared YAML, check it against the spec, and export it to another platform.</p>
+        <p class="intro"><strong>SEMI-CLI</strong> (Semantic Interchange CLI) is an independent tool that runs <a href="https://ossie.apache.org/">Apache Ossie (incubating)</a> converters on your machine. Turn vendor models into shared YAML, check it against the spec, and export it to another platform.</p>
         <div class="actions row">
           <a class="button" href="#quickstart">Get started <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="button secondary" href="#commands"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>Browse commands</a>
@@ -449,12 +451,12 @@
         <div>
           <div class="label row"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>Quickstart</div>
           <h2 id="start-title">Your first conversion</h2>
-          <p>Install <a href="https://pypi.org/project/ossie-cli/">ossie-cli from PyPI</a> and take a shop's orders and revenue metric from Ossie to Snowflake Cortex Analyst YAML. No clone, GitHub sign-in, or Snowflake account needed.</p>
+          <p>Install <a href="https://pypi.org/project/semi-cli/">semi-cli from PyPI</a> and take a shop's orders and revenue metric from Apache Ossie YAML to Snowflake Cortex Analyst YAML. No clone, GitHub sign-in, or Snowflake account needed.</p>
           <p>Follow the four steps in order and stop if any fail. Step 2 matters: <strong>download the sample model first</strong>, or <code>validate</code> has nothing to check.</p>
           <aside class="note involve" aria-label="Get involved">
-            <p>Questions or ideas? <a href="https://github.com/MikeCarlo/ossie-cli-community/discussions">Join the Discussions</a>.</p>
-            <p>Found a bug? <a href="https://github.com/MikeCarlo/ossie-cli-community/issues">Open an issue</a>.</p>
-            <p>Or start in <a href="https://github.com/MikeCarlo/ossie-cli-community/discussions/categories/q-a">Q&amp;A</a>, <a href="https://github.com/MikeCarlo/ossie-cli-community/discussions/categories/ideas">Ideas</a>, or <a href="https://github.com/MikeCarlo/ossie-cli-community/discussions/categories/show-and-tell">Show and tell</a>.</p>
+            <p>Questions or ideas? <a href="https://github.com/MikeCarlo/semi-cli-community/discussions">Join the Discussions</a>.</p>
+            <p>Found a bug? <a href="https://github.com/MikeCarlo/semi-cli-community/issues">Open an issue</a>.</p>
+            <p>Or start in <a href="https://github.com/MikeCarlo/semi-cli-community/discussions/categories/q-a">Q&amp;A</a>, <a href="https://github.com/MikeCarlo/semi-cli-community/discussions/categories/ideas">Ideas</a>, or <a href="https://github.com/MikeCarlo/semi-cli-community/discussions/categories/show-and-tell">Show and tell</a>.</p>
           </aside>
         </div>
         <div class="demo">
@@ -462,33 +464,33 @@
             <li id="step-install">
               <h3>Install the CLI</h3>
               <p>You'll need <a href="https://pipx.pypa.io/stable/installation/">pipx</a> and Python 3.11.4 or newer. The CLI installs uv automatically.</p>
-              <div class="snippet"><pre><code>pipx install ossie-cli
-ossie-cli --version</code></pre></div>
+              <div class="snippet"><pre><code>pipx install semi-cli
+semi-cli --version</code></pre></div>
             </li>
             <li id="step-sample">
               <h3>Download the sample model</h3>
               <p>Save <code>orders.ossie.yaml</code> in your working folder. <strong>Validate won't work without this file.</strong> Without it you'll see <code>error: orders.ossie.yaml does not exist</code>.</p>
               <a class="plain-link" href="orders.ossie.yaml" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download orders.ossie.yaml</a>
               <p>Or download it from the terminal:</p>
-              <div class="snippet"><pre><code>curl -LO https://ossie-cli.tips/orders.ossie.yaml</code></pre></div>
+              <div class="snippet"><pre><code>curl -LO https://semi-cli.tips/orders.ossie.yaml</code></pre></div>
             </li>
             <li id="step-validate">
               <h3>Load a converter, then validate</h3>
-              <p>Run these in the folder that holds <code>orders.ossie.yaml</code>. Loading also fetches the Ossie spec that validate needs.</p>
-              <div class="snippet"><pre><code>ossie-cli load snowflake
-ossie-cli validate -i orders.ossie.yaml</code></pre></div>
+              <p>Run these in the folder that holds <code>orders.ossie.yaml</code>. Loading also fetches the Apache Ossie spec that validate needs.</p>
+              <div class="snippet"><pre><code>semi-cli load snowflake
+semi-cli validate -i orders.ossie.yaml</code></pre></div>
               <p class="result row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span>Expected output: <code>PASSED: orders.ossie.yaml (0 error(s), 0 warning(s))</code></span></p>
             </li>
             <li id="step-export">
               <h3>Export to Snowflake (optional)</h3>
               <p>Convert the model to Snowflake Cortex Analyst YAML.</p>
-              <div class="snippet"><pre><code>ossie-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml</code></pre></div>
+              <div class="snippet"><pre><code>semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml</code></pre></div>
               <p class="result row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span>Open <code>out/orders.yml</code>. You should see the <code>orders</code> table and <code>revenue</code> metric.</span></p>
             </li>
           </ol>
           <details>
             <summary>Where do converters go?</summary>
-            <p>The release does not bundle converters or the spec. <code>ossie-cli load</code> puts converters in <code>cli/converters</code> below the current folder, and later commands find them from there or any subfolder. To choose another folder, add <code>ossie-cli.toml</code> with <code>converters_dir = "converters"</code>. Load a converter before your first <code>validate</code>, as loading fetches the spec. If <code>ossie-cli</code> isn't found after installing with pipx, run <code>pipx ensurepath</code> and reopen the terminal.</p>
+            <p>The release does not bundle converters or the spec. <code>semi-cli load</code> puts converters in <code>cli/converters</code> below the current folder, and later commands find them from there or any subfolder. To choose another folder, add <code>semi-cli.toml</code> with <code>converters_dir = "converters"</code>. Load a converter before your first <code>validate</code>, as loading fetches the spec. If <code>semi-cli</code> isn't found after installing with pipx, run <code>pipx ensurepath</code> and reopen the terminal.</p>
           </details>
         </div>
       </div>
@@ -498,12 +500,12 @@ ossie-cli validate -i orders.ossie.yaml</code></pre></div>
         <div>
           <div class="label row"><svg class="icon" aria-hidden="true"><use href="#transfer"/></svg>Converters</div>
           <h2 id="converter-title">What goes where?</h2>
-          <p>A semantic model describes what fields, relationships and metrics mean. Ossie gives those definitions a shared format so teams can compare and reuse them without moving the underlying data.</p>
-          <p><a href="https://github.com/apache/ossie-converters">apache/ossie-converters</a> supplies the translators. <a href="https://github.com/apache/ossie">apache/ossie</a> defines the format and validator. <strong>OSSIE-CLI</strong> downloads the tools you choose and runs them through one interface.</p>
+          <p>A semantic model describes what fields, relationships and metrics mean. <a href="https://ossie.apache.org/">Apache Ossie (incubating)</a> gives those definitions a shared format so teams can compare and reuse them without moving the underlying data.</p>
+          <p><a href="https://github.com/apache/ossie-converters">apache/ossie-converters</a> supplies the translators. <a href="https://github.com/apache/ossie">apache/ossie</a> defines the format and validator. <strong>SEMI-CLI</strong> downloads the tools you choose and runs them through one interface.</p>
           <p>Start with <a href="#list"><code>list</code></a>. Its <strong>SUPPORTED</strong> column shows what this CLI can run, not everything upstream can do.</p>
         </div>
         <div>
-          <table class="matrix" aria-label="Converter directions available through OSSIE-CLI">
+          <table class="matrix" aria-label="Converter directions available through SEMI-CLI">
             <thead><tr><th>CLI name</th><th>Direction</th><th>Vendor format</th></tr></thead>
             <tbody>
               <tr><th scope="row">microsoft</th><td>Import</td><td>Power BI <code>.bim</code>, <code>.pbip</code>, <code>.SemanticModel</code> or TMDL folder</td></tr>
@@ -519,8 +521,8 @@ ossie-cli validate -i orders.ossie.yaml</code></pre></div>
             <summary>Versions, shared spec and workspace paths</summary>
             <p><code>load</code> keeps versions side by side under <code>cli/converters</code>. The newest upstream commit is the default, then a local registration, then a fork. Use <code>name@version</code> from <a href="#loaded">loaded</a> for a specific copy.</p>
             <p>The upstream repo pins an Ossie revision. Loading another revision can update the shared spec for all converters. If a valid model fails export, compare its <code>version</code> with the exporter's supported spec before changing the YAML.</p>
-            <p>The workspace is the closest parent with <code>ossie-cli.toml</code> or <code>cli/converters</code>, starting in the current directory. Override the converter location <strong>after</strong> any command except <code>extract</code>.</p>
-            <div class="snippet"><pre><code>ossie-cli loaded --converters-dir "my workspace/cli/converters"</code></pre></div>
+            <p>The workspace is the closest parent with <code>semi-cli.toml</code> or <code>cli/converters</code>, starting in the current directory. Override the converter location <strong>after</strong> any command except <code>extract</code>.</p>
+            <div class="snippet"><pre><code>semi-cli loaded --converters-dir "my workspace/cli/converters"</code></pre></div>
           </details>
         </div>
       </div>
@@ -535,27 +537,27 @@ ossie-cli validate -i orders.ossie.yaml</code></pre></div>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
             <input type="search" aria-label="Filter commands and flags" placeholder="Find a command or flag">
           </label>
-          <div class="snippet"><pre><code>ossie-cli --help
-ossie-cli --version
-ossie-cli validate -h</code></pre></div>
+          <div class="snippet"><pre><code>semi-cli --help
+semi-cli --version
+semi-cli validate -h</code></pre></div>
           <p class="result">Use <code>-h</code> or <code>--help</code> on any command. <code>-v</code> is short for <code>--version</code>.</p>
         </div>
         <div class="commands">
           <details id="list" open>
             <summary><b>list</b><span>Discover available converters</span></summary>
-            <div class="snippet"><pre><code>ossie-cli list
-ossie-cli list --refresh --json</code></pre></div>
+            <div class="snippet"><pre><code>semi-cli list
+semi-cli list --refresh --json</code></pre></div>
             <p><code>list</code> combines the converter index from the configured GitHub repository and ref with versions loaded in your workspace. It does not install or run converters. The GitHub index is cached for one hour; <code>--refresh</code> checks GitHub immediately. If GitHub rate-limits that check, a matching cached index is shown with a warning when available.</p>
             <ul>
-              <li><strong>NAME:</strong> The converter name to use in commands, such as <code>ossie-cli load cube</code>. Locally loaded converters can appear even if they are not in the upstream index.</li>
+              <li><strong>NAME:</strong> The converter name to use in commands, such as <code>semi-cli load cube</code>. Locally loaded converters can appear even if they are not in the upstream index.</li>
               <li><strong>RUNTIME:</strong> How the converter is implemented, such as <code>python</code> or <code>java</code>. <code>unknown</code> or <code>?</code> means the runtime could not be identified.</li>
               <li><strong>SUPPORTED:</strong> What this CLI can do with the converter, not whether it is loaded or whether every upstream version is compatible.</li>
               <li><strong>LOADED:</strong> Versions available in the selected converters directory, or <code>-</code> if none are loaded. <code>(fork)</code> marks a local fork; when multiple versions are loaded, <code>(default)</code> marks the version used if you omit <code>@VERSION</code>.</li>
             </ul>
             <p><strong>SUPPORTED values</strong></p>
             <ul>
-              <li><code>yes</code>: Import into Ossie YAML with <code>to-ossie</code>.</li>
-              <li><code>export</code>: Export from Ossie YAML with <code>from-ossie</code>.</li>
+              <li><code>yes</code>: Import into Apache Ossie YAML with <code>to-ossie</code>.</li>
+              <li><code>export</code>: Export from Apache Ossie YAML with <code>from-ossie</code>.</li>
               <li><code>yes + export</code>: Both import and export are supported.</li>
               <li><code>no adapter</code>: A Python console script exists, but this CLI has no adapter to run it.</li>
               <li><code>no (export only)</code>: The upstream tool exports from Ossie, but this CLI has no export adapter for it.</li>
@@ -563,32 +565,32 @@ ossie-cli list --refresh --json</code></pre></div>
               <li><code>no (v2)</code>: The Java converter is not supported by this CLI.</li>
               <li><code>no</code>: The runtime is not recognized or supported.</li>
             </ul>
-            <p>For example, <code>cube&nbsp; python&nbsp; yes&nbsp; -</code> means Cube imports are supported but no Cube version is loaded. Use <code>ossie-cli loaded</code> for a local-only list, or <code>--json</code> for the same four columns as fields with structured version details.</p>
+            <p>For example, <code>cube&nbsp; python&nbsp; yes&nbsp; -</code> means Cube imports are supported but no Cube version is loaded. Use <code>semi-cli loaded</code> for a local-only list, or <code>--json</code> for the same four columns as fields with structured version details.</p>
           </details>
           <details id="load">
             <summary><b>load</b><span>Install a converter or register local code</span></summary>
-            <div class="snippet"><pre><code>ossie-cli load dbt
-ossie-cli load microsoft --no-tom
-ossie-cli load snowflake --ref main</code></pre></div>
+            <div class="snippet"><pre><code>semi-cli load dbt
+semi-cli load microsoft --no-tom
+semi-cli load snowflake --ref main</code></pre></div>
             <p>Load only the converters you need. The CLI fetches the selected upstream project, its pinned Ossie checkout and dependencies. <code>--ref</code> accepts a branch, tag or commit. <code>--force</code> reinstalls that revision.</p>
-            <p>Use <code>--no-tom</code> for BIM-only Microsoft imports. For PBIP or TMDL, install the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a> and run <code>ossie-cli load microsoft</code> without it.</p>
-            <div class="snippet"><pre><code>ossie-cli load snowflake_table --local cli/converters/snowflake_table
-ossie-cli to-ossie snowflake_table@local -i input/marts -o out</code></pre></div>
+            <p>Use <code>--no-tom</code> for BIM-only Microsoft imports. For PBIP or TMDL, install the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 SDK</a> and run <code>semi-cli load microsoft</code> without it.</p>
+            <div class="snippet"><pre><code>semi-cli load snowflake_table --local cli/converters/snowflake_table
+semi-cli to-ossie snowflake_table@local -i input/marts -o out</code></pre></div>
             <p><code>--local</code> replaces <code>--ref</code>. It runs <code>uv sync</code> in a Python project with a known adapter and a console script, without copying its source or fetching the spec. Keep the source outside managed version folders.</p>
           </details>
           <details id="loaded">
             <summary><b>loaded</b><span>See local versions and defaults</span></summary>
-            <div class="snippet"><pre><code>ossie-cli loaded
-ossie-cli loaded --check-updates</code></pre></div>
+            <div class="snippet"><pre><code>semi-cli loaded
+semi-cli loaded --check-updates</code></pre></div>
             <p>Read version IDs, load dates, forks and default selections. <code>--check-updates</code> also compares defaults with GitHub; it doesn't install changes.</p>
           </details>
           <details id="to-ossie">
             <summary><b>to-ossie</b><span>Import vendor models &middot; alias: run</span></summary>
-            <div class="snippet"><pre><code>ossie-cli load dbt
-ossie-cli to-ossie dbt -i shop/target/semantic_manifest.json -o out --dry-run
-ossie-cli run dbt -i shop/target/semantic_manifest.json -o out --no-overwrite</code></pre></div>
+            <div class="snippet"><pre><code>semi-cli load dbt
+semi-cli to-ossie dbt -i shop/target/semantic_manifest.json -o out --dry-run
+semi-cli run dbt -i shop/target/semantic_manifest.json -o out --no-overwrite</code></pre></div>
             <p>Give <code>-i</code> a model or model folder and <code>-o</code> an output <strong>folder</strong>. Defaults are <code>input/</code> and <code>output/</code>. Here you get <code>out/shop.ossie.yaml</code> and <code>out/shop.report.txt</code> with converter messages and validation findings.</p>
-            <div class="snippet"><pre><code>ossie-cli to-ossie --converter microsoft -i "Sales Model.bim" -o out --strict -- --translate-dax</code></pre></div>
+            <div class="snippet"><pre><code>semi-cli to-ossie --converter microsoft -i "Sales Model.bim" -o out --strict -- --translate-dax</code></pre></div>
             <ul>
               <li><code>--dry-run</code> previews the commands. <code>--no-overwrite</code> skips existing files. <code>--converter</code> replaces the positional name.</li>
               <li><code>--strict</code> fails lossy Microsoft imports. Everything after <code>--</code> goes to the converter.</li>
@@ -597,29 +599,29 @@ ossie-cli run dbt -i shop/target/semantic_manifest.json -o out --no-overwrite</c
           </details>
           <details id="from-ossie">
             <summary><b>from-ossie</b><span>Export to a vendor file &middot; alias: export</span></summary>
-            <div class="snippet"><pre><code>ossie-cli load snowflake
-ossie-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
-ossie-cli export snowflake -i orders.ossie.yaml -o out/another.yml</code></pre></div>
+            <div class="snippet"><pre><code>semi-cli load snowflake
+semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
+semi-cli export snowflake -i orders.ossie.yaml -o out/another.yml</code></pre></div>
             <p>Both paths are required: one compiled Ossie document in, one vendor <strong>file</strong> out. Parent folders are created. Choose a new file and validate the input first. Pass exporter-specific arguments after <code>--</code>.</p>
           </details>
           <details id="extract">
             <summary><b>extract</b><span>Split a model into editable files</span></summary>
-            <div class="snippet"><pre><code>ossie-cli extract -i orders.ossie.yaml -o work/orders</code></pre></div>
+            <div class="snippet"><pre><code>semi-cli extract -i orders.ossie.yaml -o work/orders</code></pre></div>
             <p>Open <code>work/orders/metrics/revenue.yaml</code> to edit just the metric. The root file keeps item order. Datasets, relationships, metrics and nonportable extensions split into separate files when present.</p>
             <p>The file can be positional instead of <code>-i</code>. Omit <code>-o</code> to create a sibling folder named after the model. <code>--force</code> replaces an earlier extraction. Extraction does not run spec validation.</p>
           </details>
           <details id="compile">
             <summary><b>compile</b><span>Rebuild a single Ossie document</span></summary>
-            <div class="snippet"><pre><code>ossie-cli compile work/orders -o out/orders.ossie.yaml
-ossie-cli validate -i out/orders.ossie.yaml</code></pre></div>
+            <div class="snippet"><pre><code>semi-cli compile work/orders -o out/orders.ossie.yaml
+semi-cli validate -i out/orders.ossie.yaml</code></pre></div>
             <p>Pass the extracted folder <strong>positionally</strong>. The default target is the root filename beside the folder. Unlisted section files are added and reported. Use <code>--force</code> only to replace an existing file.</p>
             <p>The CLI writes before it checks the model. Diagnostics point to the source item files. <code>--no-validate</code> skips the check. For both compile and import, a missing spec or uv can leave an unchecked file with a warning.</p>
           </details>
           <details id="validate">
             <summary><b>validate</b><span>Check the spec and locate errors</span></summary>
-            <div class="snippet"><pre><code>ossie-cli validate orders.ossie.yaml
-ossie-cli validate -i work/orders --format json
-ossie-cli validate -i out -o reports --format json --strict</code></pre></div>
+            <div class="snippet"><pre><code>semi-cli validate orders.ossie.yaml
+semi-cli validate -i work/orders --format json
+semi-cli validate -i out -o reports --format json --strict</code></pre></div>
             <p>Use a file, extracted folder or tree of <code>*.ossie.yaml</code> documents. The spec validator checks YAML syntax, duplicate keys, schema, references and SQL. A misspelled key can produce a suggestion like this:</p>
             <pre><code>orders.ossie.yaml:3:1: error: [Schema]
 invalid key 'descripton' (did you mean 'description'?)</code></pre>
@@ -628,11 +630,11 @@ invalid key 'descripton' (did you mean 'description'?)</code></pre>
           <details id="drop">
             <summary><b>drop</b><span>Remove all copies of one converter</span></summary>
             <p class="note"><strong>Destructive:</strong> check <code>loaded</code> and back up edits first. This removes every managed version and fork of that exact name. A local registration is removed, but its source project and virtual environment stay intact.</p>
-            <div class="snippet"><pre><code>ossie-cli drop dbt</code></pre></div>
+            <div class="snippet"><pre><code>semi-cli drop dbt</code></pre></div>
           </details>
           <details id="license">
             <summary><b>license</b><span>Print the full MIT license</span></summary>
-            <div class="snippet"><pre><code>ossie-cli license</code></pre></div>
+            <div class="snippet"><pre><code>semi-cli license</code></pre></div>
             <p>Prints the license bundled with the installed CLI. No converters or network access are needed.</p>
           </details>
           <p id="empty" role="status" hidden>No match. Try a command name, alias or flag such as <code>--strict</code>.</p>
@@ -652,27 +654,27 @@ invalid key 'descripton' (did you mean 'description'?)</code></pre>
             </div>
           </div>
           <ol id="brief">
-            <li>Use OSSIE-CLI to exchange semantic metadata via Apache Ossie YAML. Check <code>ossie-cli --version</code>. If it is missing, install from <a href="https://pypi.org/project/ossie-cli/">PyPI</a> with <code>pipx install ossie-cli</code>. To test unreleased code, use <code>uv run --project cli ossie-cli</code> from the repo root.</li>
-            <li>Check <code>ossie-cli loaded</code> and <code>ossie-cli list --json</code>. Use <code>ossie-cli load NAME</code> for a missing trusted converter and its spec. Check the supported direction and version.</li>
-            <li>Import with <code>ossie-cli to-ossie NAME -i INPUT -o DIR --dry-run</code>, then replace the preview flag with <code>--no-overwrite</code>. For edits, <code>extract</code> then <code>compile</code>. Export with <code>ossie-cli from-ossie NAME -i YAML -o FILE</code>.</li>
-            <li>Run <code>ossie-cli validate -i YAML --format json</code> before export or handoff. Exit 0 means success, 1 failure, 2 usage error. Report warnings, paths and skipped checks. Ask before replacing files, using <code>--force</code> or <code>--extract</code>, or running <code>drop</code>.</li>
+            <li>Use SEMI-CLI to exchange semantic metadata via Apache Ossie (incubating) YAML. Check <code>semi-cli --version</code>. If it is missing, install from <a href="https://pypi.org/project/semi-cli/">PyPI</a> with <code>pipx install semi-cli</code>. To test unreleased code, use <code>uv run --project cli semi-cli</code> from the repo root.</li>
+            <li>Check <code>semi-cli loaded</code> and <code>semi-cli list --json</code>. Use <code>semi-cli load NAME</code> for a missing trusted converter and its spec. Check the supported direction and version.</li>
+            <li>Import with <code>semi-cli to-ossie NAME -i INPUT -o DIR --dry-run</code>, then replace the preview flag with <code>--no-overwrite</code>. For edits, <code>extract</code> then <code>compile</code>. Export with <code>semi-cli from-ossie NAME -i YAML -o FILE</code>.</li>
+            <li>Run <code>semi-cli validate -i YAML --format json</code> before export or handoff. Exit 0 means success, 1 failure, 2 usage error. Report warnings, paths and skipped checks. Ask before replacing files, using <code>--force</code> or <code>--extract</code>, or running <code>drop</code>.</li>
           </ol>
         </div>
         <div class="skills">
           <article>
-            <h3 class="row"><svg class="icon" aria-hidden="true"><use href="#transfer"/></svg>ossie-convert</h3>
-            <p>“Find the right converter for my dbt manifest, preview the import, then write Ossie YAML to a new folder.”</p>
-            <a class="plain-link resource" href="skills/ossie-convert/SKILL.md" aria-label="Read ossie-convert skill">Read skill <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <h3 class="row"><svg class="icon" aria-hidden="true"><use href="#transfer"/></svg>semi-convert</h3>
+            <p>“Find the right converter for my dbt manifest, preview the import, then write Apache Ossie YAML to a new folder.”</p>
+            <a class="plain-link resource" href="skills/semi-convert/SKILL.md" aria-label="Read semi-convert skill">Read skill <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </article>
           <article>
-            <h3 class="row"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg>ossie-edit</h3>
+            <h3 class="row"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg>semi-edit</h3>
             <p>“Split the orders model, change the revenue description and compile a new file. Show me what changed.”</p>
-            <a class="plain-link resource" href="skills/ossie-edit/SKILL.md" aria-label="Read ossie-edit skill">Read skill <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="plain-link resource" href="skills/semi-edit/SKILL.md" aria-label="Read semi-edit skill">Read skill <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </article>
           <article>
-            <h3 class="row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>ossie-validate</h3>
+            <h3 class="row"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>semi-validate</h3>
             <p>“Validate this folder in strict mode. Save JSON reports and list invalid keys with their file and line number.”</p>
-            <a class="plain-link resource" href="skills/ossie-validate/SKILL.md" aria-label="Read ossie-validate skill">Read skill <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="plain-link resource" href="skills/semi-validate/SKILL.md" aria-label="Read semi-validate skill">Read skill <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </article>
         </div>
         <p>Open the repo in an agent that supports <code>.github/skills</code> and ask for a task by name. For other agents, supply the linked <code>SKILL.md</code> as context alongside the brief. Each skill includes commands, checks and how to report the result.</p>
@@ -683,17 +685,17 @@ invalid key 'descripton' (did you mean 'description'?)</code></pre>
         <div>
           <div class="label row"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg>Feedback</div>
           <h2 id="feedback-title">Tell us what you think</h2>
-          <p>OSSIE-CLI is young, and your feedback decides what we fix and build next. Tried a conversion? Hit a bug? Missing a converter or command? Let us know on GitHub.</p>
+          <p>SEMI-CLI is young, and your feedback decides what we fix and build next. Tried a conversion? Hit a bug? Missing a converter or command? Let us know on GitHub.</p>
           <div class="actions row">
-            <a class="button" href="https://github.com/MikeCarlo/ossie-cli-community/discussions">Share feedback in Discussions <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-            <a class="plain-link" href="https://github.com/MikeCarlo/ossie-cli-community/issues/new">Report a bug or request a feature <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="button" href="https://github.com/MikeCarlo/semi-cli-community/discussions">Share feedback in Discussions <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="plain-link" href="https://github.com/MikeCarlo/semi-cli-community/issues/new">Report a bug or request a feature <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </div>
         <div>
           <ul>
-            <li><strong>Questions, ideas, and how it went:</strong> start or join a thread in <a href="https://github.com/MikeCarlo/ossie-cli-community/discussions">GitHub Discussions</a>.</li>
-            <li><strong>Bugs and feature requests:</strong> check <a href="https://github.com/MikeCarlo/ossie-cli-community/issues">existing issues</a> first, then <a href="https://github.com/MikeCarlo/ossie-cli-community/issues/new">open a new issue</a>.</li>
-            <li><strong>Include:</strong> your OS, <code>ossie-cli --version</code>, the converter, steps to reproduce, and what you expected and saw. Remove credentials and other sensitive data.</li>
+            <li><strong>Questions, ideas, and how it went:</strong> start or join a thread in <a href="https://github.com/MikeCarlo/semi-cli-community/discussions">GitHub Discussions</a>.</li>
+            <li><strong>Bugs and feature requests:</strong> check <a href="https://github.com/MikeCarlo/semi-cli-community/issues">existing issues</a> first, then <a href="https://github.com/MikeCarlo/semi-cli-community/issues/new">open a new issue</a>.</li>
+            <li><strong>Include:</strong> your OS, <code>semi-cli --version</code>, the converter, steps to reproduce, and what you expected and saw. Remove credentials and other sensitive data.</li>
           </ul>
           <p>We review community feedback every week. You'll need a GitHub account to post.</p>
         </div>
@@ -702,17 +704,19 @@ invalid key 'descripton' (did you mean 'description'?)</code></pre>
   </main>
   <footer>
     <div class="wrap row between">
-      <a class="brand" href="#top">ossie-cli</a>
+      <a class="brand" href="#top">semi-cli</a>
       <div class="row">
-        <a href="https://github.com/apache/ossie-converters">Apache converters</a>
-        <a href="https://github.com/apache/ossie">Ossie spec</a>
-        <a href="https://github.com/MikeCarlo/ossie-cli-community/discussions">Discussions</a>
-        <a href="https://github.com/MikeCarlo/ossie-cli-community/issues">Issues</a>
-        <a href="https://github.com/MikeCarlo/ossie-cli-community/tree/main/releases">Release notes</a>
+        <a href="https://ossie.apache.org/">Apache Ossie</a>
+        <a href="https://ossie.apache.org/community/">Apache Ossie community</a>
+        <a href="https://github.com/apache/ossie-converters">Apache Ossie converters</a>
+        <a href="https://github.com/MikeCarlo/semi-cli-community/discussions">Discussions</a>
+        <a href="https://github.com/MikeCarlo/semi-cli-community/issues">Issues</a>
+        <a href="https://github.com/MikeCarlo/semi-cli-community/tree/main/releases">Release notes</a>
         <a href="#top">Back to top &uarr;</a>
       </div>
     </div>
-    <p class="wrap">OSSIE-CLI is licensed under the <a class="resource" href="LICENSE" download>MIT License</a> and provided &ldquo;as is,&rdquo; without warranty. Third-party components are subject to their own licenses.</p>
+    <p class="wrap">SEMI-CLI is licensed under the <a class="resource" href="LICENSE" download>MIT License</a> and provided &ldquo;as is,&rdquo; without warranty. Third-party components are subject to their own licenses.</p>
+    <p class="wrap">SEMI-CLI and semi-cli.tips are an independent, third-party project and are not affiliated with, endorsed by, or sponsored by the <a href="https://www.apache.org/">Apache Software Foundation</a> or the <a href="https://ossie.apache.org/">Apache Ossie</a> project. Apache&reg;, <a href="https://ossie.apache.org/">Apache Ossie</a> (incubating), and Ossie&trade; are either registered trademarks or trademarks of the <a href="https://www.apache.org/">Apache Software Foundation</a> in the United States and/or other countries.</p>
   </footer>
   <script>
     const themeButton = document.querySelector(".theme");
