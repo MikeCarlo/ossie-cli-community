@@ -1,8 +1,7 @@
 # ossie-cli 0.1.4
 
 Released **2026-12-15**. This is the first entry in the public community
-release history. Install [ossie-cli 0.1.4 from PyPI](https://pypi.org/project/ossie-cli/0.1.4/)
-or view the [GitHub release](https://github.com/MikeCarlo/ossie-cli/releases/tag/v0.1.4).
+release history. Install [ossie-cli 0.1.4 from PyPI](https://pypi.org/project/ossie-cli/0.1.4/).
 
 ## CLI improvements
 
