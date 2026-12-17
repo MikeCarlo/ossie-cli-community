@@ -68,6 +68,8 @@ To upgrade an existing PyPI install, run `pipx upgrade semi-cli`.
 - **Validate and review:** Run `validate --format json` and read each
   conversion report. Schema validity does not guarantee a lossless conversion.
   To serialize one model into separate item YAML files, use `semi-cli extract`.
+  The [split-files guide](https://semi-cli.tips/#extract-workflow) shows the
+  folder layout and `to-ossie --extract`.
 
 See the [command reference](https://semi-cli.tips/#commands) and
 [agent instructions](https://semi-cli.tips/AGENTS.md) for the full workflows.

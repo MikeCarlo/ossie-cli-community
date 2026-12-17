@@ -175,6 +175,8 @@
     .chapter p + p, .chapter .plain-link, .chapter details + p { margin-top: 16px; }
     #troubleshooting h3 { margin-bottom: 12px; }
     #troubleshooting h3:not(:first-child) { margin-top: 28px; }
+    #extract-workflow h3 { margin-bottom: 12px; scroll-margin-top: 16px; }
+    #extract-workflow h3:not(:first-child) { margin-top: 40px; }
     p strong, li strong { color: var(--cp-text); }
     code, pre, kbd { font-family: var(--mono); }
     :not(pre) > code {
@@ -186,6 +188,7 @@
       color: var(--cp-terminal-text); border-radius: .625rem; margin-block: 16px;
     }
     .snippet .bar { padding: 8px 16px; border-bottom: 1px solid var(--cp-border-strong); font: .83rem var(--mono); }
+    .snippet.tree pre { white-space: pre; overflow-x: auto; overflow-wrap: normal; }
     .copy { padding: 6px 8px; font: 600 .84rem "Segoe UI", Aptos, Calibri, sans-serif; border-radius: 6px; }
     .copy:hover, .copy:focus-visible { background: var(--cp-terminal-text); color: var(--cp-terminal); }
     .copy:focus-visible { outline-color: var(--cp-terminal-text); outline-offset: 1px; }
@@ -570,6 +573,7 @@ semi-cli --version</code></pre></div>
           <div class="label row"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Reference</div>
           <h2 id="command-title">Commands</h2>
           <p>Choose a command for examples and options. Paths are relative to your work folder, where you saved <code>orders.ossie.yaml</code> from the Quickstart. Replace example inputs with your own files. Use <code>-i</code> for <code>--input</code> and <code>-o</code> for <code>--output</code>.</p>
+          <p>To split one model into item files, see <a href="#extract-workflow">Split a model into files</a>.</p>
           <label class="search row" hidden>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
             <input type="search" aria-label="Filter commands and flags" placeholder="Find a command or flag">
@@ -634,7 +638,7 @@ semi-cli run dbt -i shop/target/semantic_manifest.json -o out --no-overwrite</co
               <li><code>--strict</code> fails lossy Microsoft imports. Everything after <code>--</code> goes to the converter.</li>
               <li><strong><code>--extract</code> replaces previous extractions</strong>, including hand edits. <code>--no-validate</code> skips the default spec check.</li>
             </ul>
-            <p><code>--extract</code> keeps the extracted folder and report instead of the full YAML beside the folder. Its root YAML is still needed for <code>compile</code>. With <code>--extract --no-overwrite</code>, an existing extracted folder is skipped. Validation findings point to extracted item files when available; the check can be skipped or unavailable.</p>
+            <p><code>--extract</code> keeps the extracted folder and report instead of the full YAML beside the folder. Its root YAML is still needed for <code>compile</code>. With <code>--extract --no-overwrite</code>, an existing extracted folder is skipped. Validation findings point to extracted item files when available; the check can be skipped or unavailable. See <a href="#extract-with-converters">convert and split in one step</a>.</p>
           </details>
           <details id="from-ossie">
             <summary><b>from-ossie</b><span>Export to a vendor file &middot; alias: export</span></summary>
@@ -645,15 +649,17 @@ semi-cli export snowflake -i orders.ossie.yaml -o out/another.yml</code></pre></
           </details>
           <details id="extract">
             <summary><b>extract</b><span>Split a model into editable files</span></summary>
-            <div class="snippet"><pre><code>semi-cli extract -i orders.ossie.yaml -o work/orders</code></pre></div>
+            <div class="snippet"><pre><code>semi-cli extract -i orders.ossie.yaml -o work/orders
+semi-cli extract orders.ossie.yaml
+semi-cli extract orders.ossie.yaml --force</code></pre></div>
             <p>Open <code>work/orders/metrics/revenue.yaml</code> to edit just the metric. The root file keeps item order. Datasets, relationships, metrics and nonportable extensions split into separate files when present.</p>
-            <p>The file can be positional instead of <code>-i</code>. Omit <code>-o</code> to create a sibling folder named after the model. <code>--force</code> replaces an earlier extraction. Extraction does not run spec validation.</p>
+            <p>The file can be positional instead of <code>-i</code>. Omit <code>-o</code> to create a sibling folder named after the model. <code>--force</code> replaces an earlier extraction. Extraction does not run spec validation. See the <a href="#split-files">folder layout and edit loop</a>.</p>
           </details>
           <details id="compile">
             <summary><b>compile</b><span>Rebuild a single Ossie document</span></summary>
             <div class="snippet"><pre><code>semi-cli compile work/orders -o out/orders.ossie.yaml
 semi-cli validate -i out/orders.ossie.yaml</code></pre></div>
-            <p>Pass the extracted folder positionally or with <code>-i</code> / <code>--input</code>. The default target is the root filename beside the folder. Unlisted section files are added and reported. Use <code>--force</code> only to replace an existing file.</p>
+            <p>Pass the extracted folder positionally or with <code>-i</code> / <code>--input</code>. The default target is the root filename beside the folder. Unlisted section files are added and reported. Use <code>--force</code> only to replace an existing file. The <a href="#extract-workflow">split-files guide</a> shows how that folder is produced.</p>
             <p>Using the input option:</p>
             <div class="snippet"><pre><code>semi-cli compile -i work/orders -o out/orders.ossie.yaml</code></pre></div>
             <p>The CLI writes before it checks the model. Diagnostics point to the source item files. <code>--no-validate</code> skips the check. For both compile and import, a missing spec or uv can leave an unchecked file with a warning.</p>
@@ -679,6 +685,57 @@ invalid key 'descripton' (did you mean 'description'?)</code></pre>
             <p>Prints the license bundled with the installed CLI. No converters or network access are needed.</p>
           </details>
           <p id="empty" role="status" hidden>No match. Try a command name, alias or flag such as <code>--strict</code>.</p>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="extract-workflow" aria-labelledby="extract-workflow-title">
+      <div class="wrap split">
+        <div class="sticky">
+          <div class="label row"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg>Edit</div>
+          <h2 id="extract-workflow-title">Split a model into files</h2>
+          <p>One Ossie YAML file holds every dataset, relationship, and metric. <code>extract</code> writes each top-level item to its own file. <code>compile</code> joins that folder back into a single <code>.ossie.yaml</code>. The file you started from stays in place.</p>
+          <p><a href="#split-files">Extract one YAML file</a> you already have, or <a href="#extract-with-converters">convert and split in one step</a> while importing a vendor model.</p>
+        </div>
+        <div>
+          <h3 id="split-files">Extract one YAML file</h3>
+          <p>Split the sample model with any of these commands:</p>
+          <div class="snippet"><pre><code>semi-cli extract -i orders.ossie.yaml -o work/orders
+semi-cli extract orders.ossie.yaml
+semi-cli extract orders.ossie.yaml --force</code></pre></div>
+          <p>The first command writes <code>work/orders</code> and leaves <code>orders.ossie.yaml</code> in place. The second passes the file positionally. Omitting <code>-o</code> creates a sibling folder named after the model, here <code>orders/</code> next to the file. <code>--force</code> replaces an earlier extraction. If that folder already contains files, <code>extract</code> stops until you pass <code>--force</code>. Run <a href="#validate"><code>validate</code></a> when you want a spec check. <code>extract</code> only splits the file.</p>
+          <p><code>orders/</code> and <code>work/orders/</code> use the same layout. A section is created only when the model has items in it. This sample writes <code>datasets/orders.yaml</code> and <code>metrics/revenue.yaml</code>.</p>
+          <div class="snippet tree">
+            <div class="bar row between">Folder layout</div>
+            <pre><code>orders/
+├── orders.ossie.yaml  # root keys + ordered list of files
+├── datasets/orders.yaml  # fields and extensions stay in this file
+├── relationships/&lt;name&gt;.yaml  # each relationship, when present
+├── metrics/revenue.yaml  # each metric
+└── nonportable_extensions/&lt;vendor&gt;.yaml</code></pre>
+          </div>
+          <p>The root <code>orders.ossie.yaml</code> keeps the top-level keys and an ordered list of files for each section. A directory listing has no item order, so <code>compile</code> follows these lists when it rebuilds one document. The sample's root looks like this:</p>
+          <div class="snippet">
+            <div class="bar row between">Root file</div>
+            <pre><code>version: 0.3.0.dev0
+name: orders
+description: A small shop's orders, grouped by region.
+datasets:
+- datasets/orders.yaml
+metrics:
+- metrics/revenue.yaml</code></pre>
+          </div>
+          <p>Only top-level items are split. Fields and extensions stay inside each dataset file. A relationship or metric keeps its expression and other keys in its own file. A nonportable extension file is named from that item's <code>vendor_name</code>.</p>
+          <p>Edit one item file, such as <code>work/orders/metrics/revenue.yaml</code>, then validate the folder. Each problem is reported as <code>file:line:column</code> in that item file:</p>
+          <div class="snippet"><pre><code>semi-cli validate -i work/orders</code></pre></div>
+          <p>When you need a single <code>.ossie.yaml</code> again, compile the folder to a new file:</p>
+          <div class="snippet"><pre><code>semi-cli compile work/orders -o out/orders.ossie.yaml</code></pre></div>
+          <p><code>compile</code> reads the root lists and writes one document. Pass <code>-o</code> to choose that file. Other options are on <a href="#extract"><code>extract</code></a>, <a href="#validate"><code>validate</code></a>, and <a href="#compile"><code>compile</code></a>.</p>
+          <h3 id="extract-with-converters">Convert and split in one step</h3>
+          <p><code>to-ossie</code> writes one combined <code>.ossie.yaml</code> and a report for each model. Add <code>--extract</code> to convert and split in one command. It works with any <code>to-ossie</code> converter, and it combines with flags such as <code>--strict</code> and <code>--no-validate</code>:</p>
+          <div class="snippet"><pre><code>semi-cli to-ossie microsoft -i models -o out --extract
+semi-cli to-ossie microsoft -i models -o out --strict --extract</code></pre></div>
+          <p><code>--extract</code> keeps the extracted folder and the report. The combined YAML is removed after the split, and any earlier extraction in that folder is replaced, including item files you edited there. Spec validation still runs unless you pass <code>--no-validate</code>. A missing spec or uv can skip that check and print a warning. <code>--strict</code> still fails a lossy import when the converter supports it. With <code>--extract --no-overwrite</code>, an existing extracted folder is skipped.</p>
+          <p>The folder uses the same layout as <a href="#split-files"><code>extract</code></a>, and its root file is what <a href="#compile"><code>compile</code></a> reads. Import flags are listed under <a href="#to-ossie"><code>to-ossie</code></a>.</p>
         </div>
       </div>
     </section>
