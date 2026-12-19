@@ -103,6 +103,10 @@ GitHub Pages uses **GitHub Actions** as its source. Site changes on `main`
 deploy automatically, or you can run **Publish documentation** from the
 Actions tab. The Pages custom domain is `semi-cli.tips`.
 
+The live guide records anonymous interaction events with Microsoft Clarity
+(project `ztrlcli1l0`). Outbound links include UTM parameters so referral
+traffic from `semi-cli.tips` can be identified.
+
 ## Trademarks and affiliation
 
 `semi-cli` and `semi-cli.tips` are an independent, third-party project and are
