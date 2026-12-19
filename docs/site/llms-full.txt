@@ -1,0 +1,103 @@
+# semi-cli (Semantic Interchange CLI) - Full Reference
+
+> semi-cli is a free, MIT-licensed, independent command-line tool that runs Apache Ossie (incubating) converters on your machine. It imports vendor semantic models into Apache Ossie YAML, validates them against the spec, splits models into editable item files, and exports them to supported target platforms.
+
+## Overview & Entity Definition
+
+- **What it is:** An independent local CLI runner for upstream converters from https://github.com/apache/ossie-converters and schema validation against the Apache Ossie (incubating) specification (https://ossie.apache.org/).
+- **What it moves:** Semantic model metadata only (datasets, fields, relationships, and metrics). It does not move underlying data rows or BI report visuals.
+- **Who it is for:** Data engineers, analytics engineers, BI developers, and AI coding agents migrating, comparing, or governing semantic models across platforms.
+- **Cost & license:** Free, open distribution on PyPI under the MIT License (https://semi-cli.tips/LICENSE).
+- **Former name (`ossie-cli`):** Originally published as `ossie-cli` through version 0.1.4. Starting with version 0.1.5 (released 2026-12-16), the package, CLI command, and Python module were renamed to `semi-cli` (Semantic Interchange CLI) for independent third-party branding aligned with Apache Software Foundation trademark policy. Existing `ossie-cli.tips` and `semi-cli.com` links redirect to `https://semi-cli.tips/`.
+- **Affiliation disclaimer:** `semi-cli` and `semi-cli.tips` are an independent, third-party project and are not affiliated with, endorsed by, or sponsored by the Apache Software Foundation or the Apache Ossie (incubating) project.
+
+## Prerequisites & Installation
+
+- Python 3.11.4 or newer on Windows, macOS, or Linux.
+- `pipx` (https://pipx.pypa.io/stable/).
+- No source checkout, GitHub sign-in, or separate `uv` installation is required.
+- Optional: .NET 10 SDK is required only for full Microsoft Power BI PBIP/TMDL imports (`.bim` imports can use `semi-cli load microsoft --no-tom`).
+
+Install and upgrade:
+```text
+pipx install semi-cli
+semi-cli --version
+pipx upgrade semi-cli
+```
+
+## Quickstart
+
+```text
+# 1. Download the sample model
+curl -LO https://semi-cli.tips/orders.ossie.yaml
+
+# 2. Load a converter (also fetches the Apache Ossie spec)
+semi-cli load snowflake
+
+# 3. Validate the sample model
+semi-cli validate -i orders.ossie.yaml
+# Expected: PASSED: orders.ossie.yaml (0 error(s), 0 warning(s))
+
+# 4. Export to Snowflake Cortex Analyst YAML (no Snowflake account required)
+semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
+```
+
+## Supported Converters
+
+| CLI name | Direction | Vendor format |
+| --- | --- | --- |
+| `microsoft` | Import (`to-ossie`) | Power BI `.bim`, `.pbip`, `.SemanticModel`, or TMDL folder (semantic models only, not report visuals) |
+| `dbt` | Import (`to-ossie`) | `semantic_manifest.json` |
+| `cube` | Import (`to-ossie`) | Cube model file or folder |
+| `omni` | Import (`to-ossie`) | Omni model folder |
+| `snowflake` | Export (`from-ossie`) | Snowflake Cortex Analyst semantic model YAML |
+| `databricks` | Import & Export* | Databricks Metric View YAML with a top-level `source` (*depends on upstream converter revision) |
+
+Run `semi-cli list --json` to inspect direction support and `semi-cli loaded` to confirm local installed versions.
+
+## Command Reference
+
+- `semi-cli list [--refresh] [--json]`: Discover available converters and direction support (1-hour GitHub index cache).
+- `semi-cli load NAME [--no-tom] [--local PATH] [--converters-dir PATH]`: Install a converter and fetch the shared Apache Ossie spec, or register a local Python converter.
+- `semi-cli loaded [--converters-dir PATH]`: Show locally loaded converter versions and defaults.
+- `semi-cli to-ossie NAME -i INPUT -o DIR [--dry-run] [--no-overwrite] [--extract]` (alias: `run`): Import a vendor semantic model into Apache Ossie YAML.
+- `semi-cli from-ossie NAME -i YAML -o FILE` (alias: `export`): Export an Apache Ossie YAML model to a vendor format.
+- `semi-cli extract -i MODEL.ossie.yaml [-o DIR] [--force]`: Split a single Ossie YAML file into separate item files (datasets, relationships, metrics) while keeping the original file.
+- `semi-cli compile -i DIR -o FILE`: Rebuild an extracted model folder back into a single `.ossie.yaml` file.
+- `semi-cli validate -i PATH [--format json]`: Check an Ossie YAML file or extracted folder against the spec and report line-level errors.
+- `semi-cli drop NAME`: Remove all loaded copies of a converter.
+- `semi-cli license`: Print the full MIT license.
+- `semi-cli <converter> --help`: View a loaded converter's import or export options (added in 0.1.6).
+
+## Frequently Asked Questions
+
+### What is semi-cli?
+semi-cli (Semantic Interchange CLI) is a free, MIT-licensed command-line tool installed from PyPI (`pipx install semi-cli`). It runs Apache Ossie (incubating) converters locally so data engineers, analytics engineers, and coding agents can import vendor semantic models into Apache Ossie YAML, validate them against the spec, split models into editable files, and export them to supported target platforms. It moves semantic model metadata (datasets, fields, relationships, and metrics), not underlying data rows or report visuals.
+
+### How does semi-cli relate to Apache Ossie (incubating)?
+semi-cli is an independent, third-party CLI built to run upstream converters from `apache/ossie-converters` and validate YAML against the Apache Ossie (incubating) specification. It is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation or the Apache Ossie project.
+
+### What happened to ossie-cli?
+semi-cli was originally published as `ossie-cli` (through version 0.1.4). Starting with version 0.1.5, the package, CLI command, and Python module were renamed to `semi-cli` (Semantic Interchange CLI) for independent third-party branding aligned with Apache Software Foundation trademark policy. Existing `ossie-cli.tips` and `semi-cli.com` links redirect to `semi-cli.tips`.
+
+### Which BI and semantic model platforms does semi-cli support?
+For importing into Apache Ossie YAML (`semi-cli to-ossie`), semi-cli supports Microsoft Power BI (`.bim`, `.pbip`, `.SemanticModel`, and TMDL folders), dbt (`semantic_manifest.json`), Cube, Omni, and Databricks Metric Views. For exporting from Apache Ossie YAML (`semi-cli from-ossie`), it supports Snowflake Cortex Analyst YAML and Databricks Metric Views. Run `semi-cli list --json` to check direction support for each converter.
+
+### How do I install and run semi-cli?
+Install Python 3.11.4 or newer and `pipx` on Windows, macOS, or Linux, then run `pipx install semi-cli`. No source checkout, GitHub sign-in, or separate `uv` install is required. Load a converter with `semi-cli load snowflake`, validate a model with `semi-cli validate -i orders.ossie.yaml`, and export with `semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml`. Microsoft PBIP and TMDL imports also require the .NET 10 SDK.
+
+## Verified Links
+
+- Home: https://semi-cli.tips/
+- LLM summary: https://semi-cli.tips/llms.txt
+- Agent instructions: https://semi-cli.tips/AGENTS.md
+- Sample model: https://semi-cli.tips/orders.ossie.yaml
+- Skills:
+  - https://semi-cli.tips/skills/semi-convert/SKILL.md
+  - https://semi-cli.tips/skills/semi-edit/SKILL.md
+  - https://semi-cli.tips/skills/semi-validate/SKILL.md
+- PyPI: https://pypi.org/project/semi-cli/
+- Community repo: https://github.com/MikeCarlo/semi-cli-community
+- Release notes: https://github.com/MikeCarlo/semi-cli-community/tree/main/releases
+- Apache Ossie (incubating): https://ossie.apache.org/
+- Upstream converters: https://github.com/apache/ossie-converters
