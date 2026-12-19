@@ -3,25 +3,114 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SEMI-CLI | Semantic models. One CLI.</title>
-  <meta name="description" content="Semantic Interchange CLI — an independent command line runner for Apache Ossie (incubating) converters. Try a sample model, explore every semi-cli command, or get the agent brief and skills.">
+  <title>semi-cli | Apache Ossie Semantic Model CLI</title>
+  <meta name="description" content="Convert Power BI, dbt, Cube, Omni, Databricks, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML.">
   <link rel="canonical" href="https://semi-cli.tips/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SEMI-CLI">
   <meta property="og:url" content="https://semi-cli.tips/">
-  <meta property="og:title" content="SEMI-CLI | Semantic models. One CLI.">
-  <meta property="og:description" content="Semantic Interchange CLI — an independent command line runner for Apache Ossie (incubating) converters. Try a sample model, explore every semi-cli command, or get the agent brief and skills.">
+  <meta property="og:title" content="semi-cli | Apache Ossie Semantic Model CLI">
+  <meta property="og:description" content="Convert Power BI, dbt, Cube, Omni, Databricks, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML.">
   <meta property="og:image" content="https://semi-cli.tips/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="semi-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SEMI-CLI | Semantic models. One CLI.">
-  <meta name="twitter:description" content="Semantic Interchange CLI — an independent command line runner for Apache Ossie (incubating) converters. Try a sample model, explore every semi-cli command, or get the agent brief and skills.">
+  <meta name="twitter:title" content="semi-cli | Apache Ossie Semantic Model CLI">
+  <meta name="twitter:description" content="Convert Power BI, dbt, Cube, Omni, Databricks, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML.">
   <meta name="twitter:image" content="https://semi-cli.tips/og-image.png">
   <meta name="twitter:image:alt" content="semi-cli computer bot mascot turning a database into YAML, with the tagline Semantic models. One CLI.">
   <link rel="alternate" type="text/markdown" title="Agent instructions" href="AGENTS.md">
+  <link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://semi-cli.tips/#website",
+        "name": "semi-cli",
+        "alternateName": [
+          "SEMI-CLI",
+          "Semantic Interchange CLI",
+          "ossie-cli"
+        ],
+        "url": "https://semi-cli.tips/",
+        "description": "Convert Power BI, dbt, Cube, Omni, Databricks, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://semi-cli.tips/#software",
+        "name": "semi-cli",
+        "alternateName": [
+          "Semantic Interchange CLI",
+          "ossie-cli"
+        ],
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "softwareVersion": "0.1.6",
+        "url": "https://semi-cli.tips/",
+        "downloadUrl": "https://pypi.org/project/semi-cli/",
+        "installUrl": "https://pypi.org/project/semi-cli/",
+        "license": "https://semi-cli.tips/LICENSE",
+        "codeRepository": "https://github.com/MikeCarlo/semi-cli-community",
+        "description": "Convert Power BI, dbt, Cube, Omni, Databricks, and Snowflake semantic models with semi-cli, an independent CLI for Apache Ossie (incubating) YAML.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://semi-cli.tips/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is semi-cli?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "semi-cli (Semantic Interchange CLI) is a free, MIT-licensed command-line tool installed from PyPI (pipx install semi-cli). It runs Apache Ossie (incubating) converters locally so data engineers, analytics engineers, and coding agents can import vendor semantic models into Apache Ossie YAML, validate them against the spec, split models into editable files, and export them to supported target platforms. It moves semantic model metadata (datasets, fields, relationships, and metrics), not underlying data rows or report visuals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does semi-cli relate to Apache Ossie (incubating)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "semi-cli is an independent, third-party CLI built to run upstream converters from apache/ossie-converters and validate YAML against the Apache Ossie (incubating) specification. It is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation or the Apache Ossie project."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happened to ossie-cli?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "semi-cli was originally published as ossie-cli (through version 0.1.4). Starting with version 0.1.5, the package, CLI command, and Python module were renamed to semi-cli (Semantic Interchange CLI) for independent third-party branding aligned with Apache Software Foundation trademark policy. Existing ossie-cli.tips and semi-cli.com links redirect to semi-cli.tips."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which BI and semantic model platforms does semi-cli support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For importing into Apache Ossie YAML (semi-cli to-ossie), semi-cli supports Microsoft Power BI (.bim, .pbip, .SemanticModel, and TMDL folders), dbt (semantic_manifest.json), Cube, Omni, and Databricks Metric Views. For exporting from Apache Ossie YAML (semi-cli from-ossie), it supports Snowflake Cortex Analyst YAML and Databricks Metric Views. Run semi-cli list --json to check direction support for each converter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install and run semi-cli?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install Python 3.11.4 or newer and pipx on Windows, macOS, or Linux, then run pipx install semi-cli. No source checkout, GitHub sign-in, or separate uv install is required. Load a converter with semi-cli load snowflake, validate a model with semi-cli validate -i orders.ossie.yaml, and export with semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml. Microsoft PBIP and TMDL imports also require the .NET 10 SDK."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <script>
     (() => {
       const param = new URLSearchParams(window.location.search).get("scoutTheme");
@@ -175,6 +264,9 @@
     .chapter p + p, .chapter .plain-link, .chapter details + p { margin-top: 16px; }
     #troubleshooting h3 { margin-bottom: 12px; }
     #troubleshooting h3:not(:first-child) { margin-top: 28px; }
+    .tldr { margin-top: 20px; font-size: .96rem; line-height: 1.55; color: var(--cp-secondary); max-width: 56ch; }
+    #faq h3 { margin-bottom: 10px; scroll-margin-top: 16px; }
+    #faq h3:not(:first-child) { margin-top: 28px; }
     #extract-workflow h3 { margin-bottom: 12px; scroll-margin-top: 16px; }
     #extract-workflow h3:not(:first-child) { margin-top: 40px; }
     p strong, li strong { color: var(--cp-text); }
@@ -351,6 +443,7 @@
         <a href="#converters">Converters</a>
         <a href="#commands">Commands</a>
         <a href="#agents">Agent skills</a>
+        <a href="#faq">FAQ</a>
         <a href="#feedback">Feedback</a>
         <a class="nav-external" href="https://github.com/MikeCarlo/semi-cli-community/discussions?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=nav-discussions">Discussions</a>
         <a class="nav-external" href="https://github.com/MikeCarlo/semi-cli-community/issues?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=nav-issues">Issues</a>
@@ -374,6 +467,7 @@
           <path fill="var(--cp-accent)" d="M3 11C72-2 244-3 298 8Q301 13 294 12C192 5 96 7 8 16Q0 17 3 11Z"/>
         </svg></span></h1>
         <p class="intro"><strong>SEMI-CLI</strong> (Semantic Interchange CLI) is an independent tool that runs <a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=hero-apache-ossie">Apache Ossie (incubating)</a> converters on your machine. Turn vendor models into shared YAML, check it against the spec, and export it to another platform.</p>
+        <p class="note tldr"><strong>TL;DR:</strong> Free, MIT-licensed CLI (<code>pipx install semi-cli</code>) for Windows, macOS, and Linux. Imports Power BI, dbt, Cube, Omni, and Databricks semantic models into Apache Ossie (incubating) YAML and exports to Snowflake and Databricks. Moves semantic metadata, not data rows. Formerly <code>ossie-cli</code>.</p>
         <div class="actions row">
           <a class="button" href="#quickstart">Get started <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="button secondary" href="#commands"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>Browse commands</a>
@@ -468,7 +562,7 @@
           <ol class="steps">
             <li id="step-install">
               <h3>Install the CLI</h3>
-              <p>You'll need <a href="https://pipx.pypa.io/stable/installation/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=quickstart-pipx">pipx</a> and Python 3.11.4 or newer. The CLI installs uv automatically.</p>
+              <p>You'll need <a href="https://pipx.pypa.io/stable/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=quickstart-pipx">pipx</a> and Python 3.11.4 or newer. The CLI installs uv automatically.</p>
               <div class="snippet"><pre><code>pipx install semi-cli
 semi-cli --version</code></pre></div>
               <p>On Windows, if <code>pipx</code> or <code>py</code> isn't recognized, see <a href="#troubleshooting">installation troubleshooting</a>.</p>
@@ -778,7 +872,33 @@ semi-cli to-ossie microsoft -i models -o out --strict --extract</code></pre></di
         <p>Open the repo in an agent that supports <code>.github/skills</code> and ask for a task by name. For other agents, supply the linked <code>SKILL.md</code> as context alongside the brief. Each skill includes commands, checks and how to report the result.</p>
       </div>
     </section>
-    <section class="chapter tint" id="feedback" aria-labelledby="feedback-title">
+    <section class="chapter tint" id="faq" aria-labelledby="faq-title">
+      <div class="wrap split">
+        <div>
+          <div class="label row"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>FAQ</div>
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <p>Quick answers on what <code>semi-cli</code> does, how it relates to Apache Ossie (incubating), the rename from <code>ossie-cli</code>, and supported platforms.</p>
+          <p><a class="plain-link" href="llms.txt">Read llms.txt <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></p>
+        </div>
+        <div>
+          <h3 id="faq-what-is-semi-cli">What is semi-cli?</h3>
+          <p><code>semi-cli</code> (Semantic Interchange CLI) is a free, MIT-licensed command-line tool installed from <a href="https://pypi.org/project/semi-cli/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=faq-pypi">PyPI</a> (<code>pipx install semi-cli</code>). It runs Apache Ossie (incubating) converters locally so data engineers, analytics engineers, and coding agents can import vendor semantic models into Apache Ossie YAML, validate them against the spec, split models into editable files, and export them to supported target platforms. It moves semantic model metadata (datasets, fields, relationships, and metrics), not underlying data rows or report visuals.</p>
+
+          <h3 id="faq-apache-ossie">How does semi-cli relate to Apache Ossie (incubating)?</h3>
+          <p><code>semi-cli</code> is an independent, third-party CLI built to run upstream converters from <a href="https://github.com/apache/ossie-converters?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=faq-ossie-converters">apache/ossie-converters</a> and validate YAML against the <a href="https://ossie.apache.org/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=faq-apache-ossie">Apache Ossie (incubating)</a> specification. It is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation or the Apache Ossie project.</p>
+
+          <h3 id="faq-ossie-cli-rename">What happened to ossie-cli?</h3>
+          <p><code>semi-cli</code> was originally published as <code>ossie-cli</code> (through version 0.1.4). Starting with <a href="https://github.com/MikeCarlo/semi-cli-community/tree/main/releases/0.1.5?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=faq-release-015">version 0.1.5</a>, the package, CLI command, and Python module were renamed to <code>semi-cli</code> (Semantic Interchange CLI) for independent third-party branding aligned with Apache Software Foundation trademark policy. Existing <code>ossie-cli.tips</code> and <code>semi-cli.com</code> links redirect to <code>semi-cli.tips</code>.</p>
+
+          <h3 id="faq-platforms">Which BI and semantic model platforms does semi-cli support?</h3>
+          <p>For importing into Apache Ossie YAML (<code>semi-cli to-ossie</code>), <code>semi-cli</code> supports Microsoft Power BI (<code>.bim</code>, <code>.pbip</code>, <code>.SemanticModel</code>, and TMDL folders), dbt (<code>semantic_manifest.json</code>), Cube, Omni, and Databricks Metric Views. For exporting from Apache Ossie YAML (<code>semi-cli from-ossie</code>), it supports Snowflake Cortex Analyst YAML and Databricks Metric Views. Run <code>semi-cli list --json</code> to check direction support for each converter.</p>
+
+          <h3 id="faq-install">How do I install and run semi-cli?</h3>
+          <p>Install Python 3.11.4 or newer and <a href="https://pipx.pypa.io/stable/?utm_source=semi-cli.tips&amp;utm_medium=referral&amp;utm_campaign=semi-cli-site&amp;utm_content=faq-pipx">pipx</a> on Windows, macOS, or Linux, then run <code>pipx install semi-cli</code>. No source checkout, GitHub sign-in, or separate <code>uv</code> install is required. Load a converter with <code>semi-cli load snowflake</code>, validate a model with <code>semi-cli validate -i orders.ossie.yaml</code>, and export with <code>semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml</code>. Microsoft PBIP and TMDL imports also require the .NET 10 SDK.</p>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="feedback" aria-labelledby="feedback-title">
       <div class="wrap split">
         <div>
           <div class="label row"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg>Feedback</div>

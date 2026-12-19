@@ -1,0 +1,47 @@
+# semi-cli (Semantic Interchange CLI)
+
+> semi-cli is a free, MIT-licensed, independent command-line runner for Apache Ossie (incubating) converters. It imports vendor semantic models into Apache Ossie YAML, validates them against the spec, splits models into editable item files, and exports to supported vendor formats. It moves semantic model metadata (datasets, fields, relationships, and metrics), not data rows or report visuals.
+
+## Entity & Trademark Notice
+
+- **Canonical site:** https://semi-cli.tips/
+- **Package name:** `semi-cli` on PyPI (https://pypi.org/project/semi-cli/)
+- **Former name:** Originally published as `ossie-cli` (version 0.1.4). Renamed to `semi-cli` starting in version 0.1.5 for independent third-party branding aligned with Apache Software Foundation trademark policy.
+- **Independence:** `semi-cli` and `semi-cli.tips` are an independent, third-party project and are not affiliated with, endorsed by, or sponsored by the Apache Software Foundation or the Apache Ossie (incubating) project.
+- **Who it is for:** Data engineers, analytics engineers, BI developers, and coding agents working across semantic layers.
+- **License & cost:** Free, MIT License (https://semi-cli.tips/LICENSE).
+
+## Quick Install & Core Workflow
+
+Requires Python 3.11.4+ and `pipx` on Windows, macOS, or Linux (.NET 10 SDK is also required for Microsoft Power BI PBIP/TMDL imports).
+
+```text
+pipx install semi-cli
+curl -LO https://semi-cli.tips/orders.ossie.yaml
+semi-cli load snowflake
+semi-cli validate -i orders.ossie.yaml
+semi-cli from-ossie snowflake -i orders.ossie.yaml -o out/orders.yml
+```
+
+## Supported Converters
+
+- **Import into Apache Ossie YAML (`to-ossie`):** `microsoft` (Power BI `.bim`, `.pbip`, `.SemanticModel`, TMDL), `dbt` (`semantic_manifest.json`), `cube`, `omni`, `databricks` (Metric View YAML, revision-dependent).
+- **Export from Apache Ossie YAML (`from-ossie`):** `snowflake` (Cortex Analyst semantic model YAML), `databricks` (Metric View YAML, revision-dependent).
+
+## Documentation & Agent Resources
+
+- [Documentation Home](https://semi-cli.tips/): Quickstart, installation troubleshooting, converter matrix, full command reference, split-files workflow, agent guide, and FAQ.
+- [Full LLM Reference](https://semi-cli.tips/llms-full.txt): Complete self-contained plain-text documentation for LLMs and answer engines.
+- [Agent Instructions (AGENTS.md)](https://semi-cli.tips/AGENTS.md): Plain Markdown guide for coding agents.
+- [Sample Model (orders.ossie.yaml)](https://semi-cli.tips/orders.ossie.yaml): Minimal valid Apache Ossie YAML sample.
+- [Skill: semi-convert](https://semi-cli.tips/skills/semi-convert/SKILL.md): Discover, load, and run import/export converters.
+- [Skill: semi-edit](https://semi-cli.tips/skills/semi-edit/SKILL.md): Extract models into item files, edit, compile, and verify.
+- [Skill: semi-validate](https://semi-cli.tips/skills/semi-validate/SKILL.md): Validate Ossie YAML and diagnose errors in text or JSON.
+
+## Packages, Community & Upstream Apache Ossie
+
+- [PyPI Package](https://pypi.org/project/semi-cli/): Install `semi-cli` with `pipx`.
+- [Community Repository](https://github.com/MikeCarlo/semi-cli-community): Docs, release notes, discussions, and issue tracker.
+- [Release Notes](https://github.com/MikeCarlo/semi-cli-community/tree/main/releases): Version history including the 0.1.5 rename from `ossie-cli`.
+- [Apache Ossie (incubating)](https://ossie.apache.org/): Upstream specification and community.
+- [apache/ossie-converters](https://github.com/apache/ossie-converters): Upstream converter implementations run by `semi-cli`.
